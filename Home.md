@@ -1,6 +1,6 @@
 # ClusterWS
 
-**Lightweight, fast and powerful** framework for building **horizontally & vertically scalable** WebSocket applications in Node.js. ClusterWS uses most lightweight, efficient & scalable WebSocket library [uWS](https://github.com/uNetworking/uWebSockets).
+**Lightweight, fast and powerful** framework for building **horizontally & vertically scalable** WebSocket applications in Node.js. ClusterWS uses most lightweight, efficient & scalable WebSocket library [uWebSockets](https://github.com/uNetworking/uWebSockets).
 
 To scale WebSocket vertically ClusterWS uses [Node.js Cluster Module](https://nodejs.org/api/cluster.html). 
 > A single instance of Node.js runs in a single thread. To take advantage of multi-core systems, the user will sometimes want to launch a cluster of Node.js processes to handle the load.
