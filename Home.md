@@ -12,3 +12,5 @@ Terminology:
 * **Broker** - worker which is responsible for communications inside of ClusterWS
 
 ## Guides
+
+#[[Intallation]]
