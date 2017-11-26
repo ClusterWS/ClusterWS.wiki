@@ -5,7 +5,9 @@
 To scale WebSocket vertically ClusterWS uses [Node.js Cluster Module](https://nodejs.org/api/cluster.html). 
 > A single instance of Node.js runs in a single thread. To take advantage of multi-core systems, the user will sometimes want to launch a cluster of Node.js processes to handle the load.
 
-ClusterWS uses Pub/Sub system to communicate between different processes and machines, **important to notice that you wont be able to send message between machines and processes without using Pub/Sub**.
+ClusterWS uses Pub/Sub system to communicate between different processes and machines
+
+**Important to notice that you will be able to send message between machines and processes only by using Pub/Sub system**.
 
 Terminology: 
 * **Worker** - single Node.js process
