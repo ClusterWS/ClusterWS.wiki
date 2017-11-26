@@ -13,4 +13,4 @@ Terminology:
 
 ## Guides
 
-#[[Intallation]]
+1. [[Intallation]]
