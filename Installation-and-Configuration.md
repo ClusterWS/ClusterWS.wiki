@@ -7,7 +7,7 @@ npm install --save clusterws
 ```
 
 ### Server Configuration
-To start developing your server you will need to create `server.js` file with the code below (check the comments in the code for explanations).
+To start developing your server you will need to create `server.js` file with the code below (check the comments in the code for explanation).
 ```js
 const ClusterWS = require('clusterws').ClusterWS
 
@@ -25,7 +25,7 @@ function Worker() {
 }
 ```
 
-You may also want to add HTTP(REST) libraries/frameworks like `Exrpess`, `Koa`, `Restify`, `...`. The code will look like this.
+You may also want to add library/framework to handle REST requests like `Exrpess`, `Koa`, `Restify`, `...`.  You can do it like that (check the comments in the code for explanation).
 ```js
 const ClusterWS = require('clusterws').ClusterWS
 
