@@ -42,12 +42,12 @@ function Worker() {
     const httpServer = this.httpServer
     const socketServer = this.socketServer
 
-    // Use library/framework as you usually do
+    // Use your library/framework as you usually do
     const app = express()
     app.get('/home', (req, res, next) => {})
 
-    // Connect ClusterWS and app 
-    httpServer.on('request', app) // this part may defer (depends on framework you use)
+    // Connect ClusterWS and library/framework 
+    httpServer.on('request', app) // this part may defer (depends on library/framework you use)
 
     // Listen on WebSocket connection
     socketServer.on('connection', (socket) => {})
