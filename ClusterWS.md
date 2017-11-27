@@ -13,4 +13,4 @@ Terminology:
 
 ## Guides
 
-1. [[Installation & Configuration Basic Server ]]
+1. [[Installation and Configuration]]
