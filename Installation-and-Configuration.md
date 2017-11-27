@@ -12,7 +12,7 @@ To start developing your server you will need to create `server.js` file with th
 const ClusterWS = require('clusterws').ClusterWS
 
 const clusterws = new ClusterWS({
-    // Here goes all configuration for the server
+    // Here goes configuration for the server check at the bottom of this document
     worker: Worker
 })
 
@@ -34,7 +34,7 @@ const express = require('express')
 
 
 const clusterws = new ClusterWS({
-    // Here goes all configuration for the server
+    // Here goes configuration for the server check at the bottom of this document
     worker: Worker
 })
 
@@ -53,3 +53,23 @@ function Worker() {
     socketServer.on('connection', (socket) => {})
 }
 ```
+
+### ClusterWS available configuration
+```js
+{
+    worker: '{function} will scale across cores. (must be provided)',
+    workers: '{number} amount of workers/clusters. (default 1)',
+    port: '{number} port for your app. (default 80)',
+    restartWorkerOnFail: '{boolean} will automatically restart broken workers. (default false)',
+    brokerPort: '{number} don't change if is't needed. (default 9346)',
+    pingInterval: '{number} how often ping will be send to the client 'ms'. (default 20000)',
+    useBinary: '{boolean} will send messages between server and client using binary. (default false) ',
+    machineScale : {
+        master: '{boolean} sets for the main server to which all other connects. (default false)',
+        port: '{number} port to which servers connect, port sets in master:true. (must be provided)',
+        url: '{string} provides only if it is not master:true, url to the master:true server. (optional)',
+        externalKey: '{string} uses for security reason. (optional)'
+    }
+}
+```
+
