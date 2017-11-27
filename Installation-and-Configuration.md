@@ -47,7 +47,7 @@ function Worker() {
     app.get('/home', (req, res, next) => {})
 
     // Connect ClusterWS and library/framework 
-    httpServer.on('request', app) // this part may defer (depends on library/framework you use)
+    httpServer.on('request', app) // this part depends on library/framework you use
 
     // Listen on WebSocket connection
     socketServer.on('connection', (socket) => {})
