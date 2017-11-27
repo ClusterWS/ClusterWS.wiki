@@ -7,6 +7,11 @@ ClusterWS uses Pub/Sub system to communicate between different processes and mac
 
 **Important to notice that you will be able to send message between machines and processes only by using Pub/Sub system**.
 
+Client libraries:
+* [Java](https://github.com/ClusterWS/ClusterWS-Client-Java)
+* [Swift](https://github.com/ClusterWS/ClusterWS-Client-Swift)
+* [JavaScript](https://github.com/ClusterWS/ClusterWS-Client-JS)
+
 Terminology: 
 * **Worker** - single Node.js process
 * **Broker** - worker which is responsible for communications inside of ClusterWS
