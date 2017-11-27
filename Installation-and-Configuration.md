@@ -1,7 +1,7 @@
 ### Insalation
-Before you start installation of **ClusterWS** you will need to generate `npm` project with `npm init` if you already have `package.json` then you cans skip this.
+Before you start installation of **ClusterWS** you will need to generate `npm` project with `npm init` if you already have `package.json` then you can skip this part.
 
-To install **ClusterWS** run: 
+To install **ClusterWS** simply run: 
 ```js
 npm install --save clusterws
 ```
@@ -25,7 +25,7 @@ function Worker() {
 }
 ```
 
-You may also want to add HTTP(REST) libraries/frameworks like `Exrpess`, `Koa`, `Restify`, `...`. The code will look like thit.
+You may also want to add HTTP(REST) libraries/frameworks like `Exrpess`, `Koa`, `Restify`, `...`. The code will look like this.
 ```js
 const ClusterWS = require('clusterws').ClusterWS
 
