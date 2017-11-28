@@ -54,7 +54,9 @@ function Worker() {
 }
 ```
 
-### ClusterWS available configuration
+The basic server implementation is ready, now you can type `node server.js` to start the server
+
+### Available configurations
 ```js
 {
     worker: '{function} will scale across cores. (must be provided)',
