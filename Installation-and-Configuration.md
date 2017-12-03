@@ -79,7 +79,6 @@ const clusterws = new ClusterWS({
 })
 
 function Worker() { 
-    const httpServer = this.httpServer
     const socketServer = this.socketServer
 
     // Expose httpsServer variable
