@@ -79,10 +79,9 @@ const clusterws = new ClusterWS({
 })
 
 function Worker() { 
-    const socketServer = this.socketServer
-
     // Expose httpsServer variable
     const httpsServer = this.httpsServer
+    const socketServer = this.socketServer
 
     // Use your library/framework as you usually do
     const app = express()
