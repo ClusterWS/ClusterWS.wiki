@@ -7,6 +7,8 @@ npm install --save clusterws
 ```
 
 ### Server Configuration
+ClusterWS supports as regular `http` as well as secure `https` connection you can find out about `https` in `Secure Server Configuration` block.
+
 To start developing your server you will need to create `server.js` file with the code below (check the comments in the code for explanation).
 ```js
 const ClusterWS = require('clusterws').ClusterWS
@@ -55,6 +57,45 @@ function Worker() {
 ```
 
 The basic server implementation is ready, now you can type `node server.js` to start the server
+
+### Secure Server Configuration
+To enable secure `https` connection you just have to add `secureProtocolOptions` in you server configuration object and expose `httpsServer` variable the code will look like that:
+```js
+const ClusterWS = require('clusterws').ClusterWS
+
+// Import your library/framework
+const express = require('express')
+
+
+const clusterws = new ClusterWS({
+    // Here goes configuration for the server check at the bottom of this document
+    worker: Worker
+    secureProtocolOptions : {
+       port: 443, // this is optional default is 443
+       key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
+       cert: fs.readFileSync('./path-to-your-ssl/server-cert.pem'),
+       ca: fs.readFileSync('./path-to-your-ssl/ca') // this is optional too
+    }
+})
+
+function Worker() { 
+    const httpServer = this.httpServer
+    const socketServer = this.socketServer
+
+    // Expose httpsServer variable
+    const httpsServer = this.httpsServer
+
+    // Use your library/framework as you usually do
+    const app = express()
+    app.get('/home', (req, res, next) => {})
+
+    // Connect ClusterWS and library/framework use httpsServer 
+    httpsServer.on('request', app) // this part depends on library/framework you use
+
+    // Listen on WebSocket connection
+    socketServer.on('connection', (socket) => {})
+}
+```
 
 ### Available configurations
 ```js
