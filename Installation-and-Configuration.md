@@ -94,6 +94,7 @@ function Worker() {
     socketServer.on('connection', (socket) => {})
 }
 ```
+*To notice when you enable `secureProtocolOptions` your `http` server will be disabled automatically and only `https` will be available.*
 
 ### Available configurations
 ```js
