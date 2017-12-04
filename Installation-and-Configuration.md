@@ -59,7 +59,7 @@ function Worker() {
 The basic server implementation is ready, now you can type `node server.js` to start the server
 
 ### Secure Server Configuration
-To enable secure `https` connection you just have to add `secureProtocolOptions` in you server configuration object and expose `httpsServer` variable, the code will look like that:
+To enable secure `https` connection you just have to add `secureProtocolOptions` in you server configuration object and expose `httpsServer` variable, the code will look like that (check the comments in the code for explanation):
 ```js
 const ClusterWS = require('clusterws').ClusterWS
 
@@ -71,7 +71,6 @@ const clusterws = new ClusterWS({
     // Here goes configuration for the server check at the bottom of this document
     worker: Worker
     secureProtocolOptions : {
-       port: 443, // this is optional default is 443
        key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
        cert: fs.readFileSync('./path-to-your-ssl/server-cert.pem'),
        ca: fs.readFileSync('./path-to-your-ssl/ca') // this is optional too
