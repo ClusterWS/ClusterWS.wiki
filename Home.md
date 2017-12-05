@@ -17,3 +17,4 @@ Client libraries:
 ## Guides
 
 1. [[Installation and Configuration]]
+2. [[Handle Sockets]]
