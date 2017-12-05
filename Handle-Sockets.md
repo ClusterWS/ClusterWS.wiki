@@ -1,5 +1,6 @@
 ClusterWS allow easy way to create and use scalable WebSockets, most of the code related to Websocket will be placed in `socketServer.on('connection', (socket) => {})` function from the set up guide. 
 
+#### `on` listen on event from client 
 To listen on events which are send from client library user `on` method:
 ```js
 ....
@@ -30,4 +31,7 @@ socketServer.on('connection', (socket) => {
 })
 ....
 ```
+
+To send message to the client library use `send` method:
+
   
