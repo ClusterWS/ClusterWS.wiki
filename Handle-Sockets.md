@@ -5,7 +5,7 @@ To listen on events which are send from client library user `on` method:
 ....
 socketServer.on('connection', (socket) => {
     // Listen on method from client
-    socket.on('myeventname', (data)=>{
+    socket.on('myeventname', (data) => {
        // your code to execute on event
     })
 })
@@ -19,12 +19,12 @@ ClsuterWS reserved `on` events:
 socketServer.on('connection', (socket) => {
     // disconnect event is called when client disconnects 
     // or server did not receive pong more than 2 times
-    socket.on('disconnect', (code, reason)=>{
+    socket.on('disconnect', (code, reason) => {
        // your code to execute on disconnect event
     })
 
     // error event is called when some thing went wrong with socket
-    socket.on('error', (err)=>{
+    socket.on('error', (err) => {
        // your code to execute on error event
     })
 })
