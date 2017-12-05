@@ -25,7 +25,7 @@ socketServer.on('connection', (socket) => {
 
     // error event is called when some thing went wrong with socket
     socket.on('error', (err)=>{
-       // your code to execute on disconnect event
+       // your code to execute on error event
     })
 })
 ....
