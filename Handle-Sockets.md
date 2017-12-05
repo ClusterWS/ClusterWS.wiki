@@ -37,7 +37,7 @@ To send message to the client library use `send` method:
 ....
 socketServer.on('connection', (socket) => {
     // data can be any type you want
-    socket.send('nameoftheeevent', data)
+    socket.send('nameoftheevent', data)
 })
 ....
 ```
