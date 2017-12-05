@@ -73,7 +73,7 @@ const clusterws = new ClusterWS({
     secureProtocolOptions : {
        key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
        cert: fs.readFileSync('./path-to-your-ssl/server-cert.pem'),
-       ca: fs.readFileSync('./path-to-your-ssl/ca') // this is optional too
+       ca: fs.readFileSync('./path-to-your-ssl/ca') // this is optional 
     }
 })
 
