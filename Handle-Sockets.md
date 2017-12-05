@@ -14,7 +14,6 @@ socketServer.on('connection', (socket) => {
 ```
 
 ClsuterWS reserved `on` events:
-
 ```js
 ....
 socketServer.on('connection', (socket) => {
@@ -34,5 +33,17 @@ socketServer.on('connection', (socket) => {
 
 ### Send events to the client 
 To send message to the client library use `send` method:
+```js
+....
+socketServer.on('connection', (socket) => {
+    // data can be any type you want
+    socket.send('nameoftheeevent', data)
+})
+....
+```
+
+*Try to do not send events which starts with `#` or reserved events.*
+***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system***
+
 
   
