@@ -110,6 +110,11 @@ function Worker() {
         port: '{number} port to which servers connect, port sets in master:true. (must be provided)',
         url: '{string} provides only if it is not master:true, url to the master:true server. (optional)',
         externalKey: '{string} uses for security reason. (optional)'
+    },
+    secureProtocolOptions:{
+        key: '{string} certificates. (must be provided)',
+        cert: '{string} certificates. (must be provided)',
+        ca: '{string} certificates. (optional)'
     }
 }
 ```
