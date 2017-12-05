@@ -1,4 +1,4 @@
-ClusterWS allow easy way to create and use scalable WebSockets, most of the code related to Websocket will be placed in `socketServer.on('connection', (socket) => {})` function from the set up guide. 
+``ClusterWS allow easy way to create and use scalable WebSockets, most of the code related to Websocket will be placed in `socketServer.on('connection', (socket) => {})` function from the set up guide. 
 
 ### Listen on events from client 
 To listen on events which are send from client library user `on` method:
@@ -43,7 +43,7 @@ socketServer.on('connection', (socket) => {
 ```
 
 *Try to do not send events which starts with `#` or reserved events.*
-***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system***
+***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
 
   
