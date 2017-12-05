@@ -14,7 +14,7 @@ To start developing your server you will need to create `server.js` file with th
 const ClusterWS = require('clusterws').ClusterWS
 
 const clusterws = new ClusterWS({
-    // Here goes configuration for the server check at the bottom of this document
+    // Here goes configuration (check available at the bottom of document)
     worker: Worker
 })
 
@@ -36,7 +36,7 @@ const express = require('express')
 
 
 const clusterws = new ClusterWS({
-    // Here goes configuration for the server check at the bottom of this document
+    // Here goes configuration (check available at the bottom of document)
     worker: Worker
 })
 
@@ -68,7 +68,7 @@ const express = require('express')
 
 
 const clusterws = new ClusterWS({
-    // Here goes configuration for the server check at the bottom of this document
+    // Here goes configuration (check available at the bottom of document)
     worker: Worker
     secureProtocolOptions : {
        key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
