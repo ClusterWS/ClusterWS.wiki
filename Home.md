@@ -14,10 +14,6 @@ Client libraries:
 * [Swift](https://github.com/ClusterWS/ClusterWS-Client-Swift)
 * [JavaScript](https://github.com/ClusterWS/ClusterWS-Client-JS)
 
-Terminology: 
-* **Worker** - single Node.js process
-* **Broker** - worker which is responsible for communications inside of ClusterWS
-
 ## Guides
 
 1. [[Installation and Configuration]]
