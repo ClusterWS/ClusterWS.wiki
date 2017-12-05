@@ -17,7 +17,8 @@ ClsuterWS reserved `on` events:
 ```js
 ....
 socketServer.on('connection', (socket) => {
-    // disconnect event is called when client disconnects or server did not receive pong more than 2 times
+    // disconnect event is called when client disconnects 
+    // or server did not receive pong more than 2 times
     socket.on('disconnect', (code, reason)=>{
        // your code to execute on disconnect event
     })
