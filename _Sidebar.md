@@ -1,1 +1,2 @@
-[[HOME]]
+[[Home]]
+[[Installation and Configuration]]
