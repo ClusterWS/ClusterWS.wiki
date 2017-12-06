@@ -1,6 +1,8 @@
-### Installation 
 Before you start installation of **ClusterWS** you will need to generate `npm` project with `npm init`, if you already have `package.json` then you can skip this part.
 
+
+
+### Installation 
 To install **ClusterWS** simply run: 
 ```js
 npm install --save clusterws
