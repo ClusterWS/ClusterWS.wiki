@@ -1,5 +1,9 @@
 **ClusterWS** allows easy way to create and use scalable WebSockets, most of the code related to Websocket will be placed in `socketServer.on('connection', (socket) => {})` function from the set up guide. 
 
+1. [Listen on events from client](#listen-on-events-from-client)
+2. [Send events to the client](#send-events-to-the-client)
+3. [Verify connecting user](#verify-connecting-user)
+
 ### Listen on events from client 
 To listen on events which are send from client library user `on` method:
 ```js
