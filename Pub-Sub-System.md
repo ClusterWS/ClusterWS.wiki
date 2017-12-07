@@ -1,4 +1,4 @@
-**Pub/Sub System** is the only way in **ClusterWS** to communicate between different users which are connected to different machine or processes, as it mentions on the main page you can not do the same with simple send event. 
+**Pub/Sub System** is the only way in **ClusterWS** to communicate between different users which are connected to different machines and/or processes, as it mentions on the main page you can not do the same with simple send event. 
 
 How does Pub/Sub work, it is pretty simple, you subscribe to the channel => listen on all messages which comes to the channel => publish your messages to the channel
 
