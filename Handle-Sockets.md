@@ -49,7 +49,7 @@ socketServer.on('connection', (socket) => {
 *Try to do not send events which starts with `#` or reserved `disconnect`, `connect`, `error` events.*
 ***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
-### Verify connecting user
+### Intercept/Verify connecting user
 You can verify user before user is connected to WebSocket by `socketServer.on('verifyConnection', (info, callback)=>{})`
 ```js
 socketServer.on('verifyConnection', (info, callback)=>{
