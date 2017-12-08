@@ -6,6 +6,8 @@
 
 **4. [[Pub/Sub System]]**
 
-**5. [[Performance Tips]]**
+**5. [[Machine Scale]]**
+
+**6. [[Performance Tips]]**
 
 
