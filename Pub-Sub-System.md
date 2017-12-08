@@ -11,3 +11,14 @@ It is very easy to do, you just need to call `publish` method from `socketServer
 ```js
 socketServer.publish('anychannelname', dataYouWantToPublish)
 ```
+### Intercept/verify Subscriptions to the channels 
+You can use ClusterWS middleware to intercept any subscriptions to the channel and be able to stop them if needed:
+```js
+socketServer.setMiddleware('onsubscribe', (socket, channelName, next)=>{
+      // Do socket/user validation in here
+
+      next(false) // will not allow user to subscribe to the channel
+
+      next(true) // will subscribe user to the channel
+})
+```  
