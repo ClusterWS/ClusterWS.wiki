@@ -19,4 +19,5 @@ Client libraries:
 1. [[Installation and Configuration]]
 2. [[Handle Sockets]]
 3. [[Pub/Sub System]]
-4. [[Performance Tips]]
+4. [[Machine Scale]]
+5. [[Performance Tips]]
