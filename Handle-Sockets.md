@@ -50,17 +50,17 @@ socketServer.on('connection', (socket) => {
 ***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
 ### Intercept/Verify connecting user
-You can verify user before user is connected to WebSocket by `socketServer.on('verifyConnection', (info, callback)=>{})`
+You can verify user before user is connected to WebSocket by `socketServer.setMiddleware('verifyConnection', (info, callback)=>{})`
 ```js
-socketServer.on('verifyConnection', (info, callback)=>{
+socketServer.setMiddleware('verifyConnection', (info, next)=>{
      // you can stop connection by passing false in callback
-     callback(false) // socketServer.on('connection') won't be called
+     next(false) // socketServer.on('connection') won't be called
 
      // or you can proceed it by passing true in callback
-     callback(true)
+     next(true)
 
      // you can use variable info to find different values and compare for example origin
-     console.log(info.origin) // ex: https://localhost 
+     console.log(info.origin) // ex: https://localhost
 })
 
 socketServer.on('connection', (socket) => {})
