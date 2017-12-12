@@ -27,7 +27,7 @@ function Worker() {
 ```
 
 ### 2. Create child server
-Child server will be a bit different from `master` one, (we are going to do everything in one folder you can do it anywhere you want), so create `server-child.js`, also we will need to change default `port` and `brokerPort` as we are running on the same machine, if you will run `server.js` and `server-child.js` on different machines then you do not have to do so:
+Child server will be a bit different from `master` one, (we are going to do everything in one folder you can do it anywhere you want), so create `server-child.js`, also we will need to change default `port` and `brokerPort` as we are running on the same machine, if you will run `server.js` and `server-child.js` on different machines then you do not have to change:
 
 ```js
 const ClusterWS = require('clusterws').ClusterWS
