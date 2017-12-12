@@ -55,9 +55,14 @@ That is it, you have scaled on 2 servers (you can copy and paste `server-child.j
 
 To run it just execute 
 ```js
+// in one terminal
 node server.js
+
+// and in another terminal
 node server-child.js
 ```
+
+Just to check that servers are connected you need to stop master server and check console for child servers, there should be message `Something went wrong, socket will be reconnected as soon as possible` and as soon as you start master server again you will get `Socket has been reconnected` message. 
 
 
 
