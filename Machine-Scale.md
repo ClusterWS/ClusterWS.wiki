@@ -51,7 +51,7 @@ function Worker() {
 }
 ```
 
-That is all, you have scaled on 2 servers (you can just copy `server-child` to create as many servers as you want, just note that if you run/test it on the same machine you must change `port` and `brokerPort` for each `server-child` copy)
+That is it, you have scaled on 2 servers (you can copy and paste `server-child.js` file to create as many servers as you want, just note that if you run/test it on the same machine you must change `port` and `brokerPort` for each `server-child` copy)
 
 To run it just execute 
 ```js
