@@ -7,7 +7,7 @@ To scale WebSocket vertically ClusterWS uses [Node.js Cluster Module](https://no
 
 ClusterWS uses Pub/Sub system to communicate between different processes and machines
 
-**Important to notice that you will be able to send message between machines and processes only by using Pub/Sub system. To find out more check guides.**.
+**Important to notice that you will be able to send message between machines and processes only by using Pub/Sub system. To find out more check guides.**
 
 Client libraries:
 * [Java](https://github.com/ClusterWS/ClusterWS-Client-Java)
