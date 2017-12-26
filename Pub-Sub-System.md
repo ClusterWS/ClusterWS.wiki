@@ -1,6 +1,6 @@
 **Pub/Sub System** is the only way in **ClusterWS** to communicate between different users which are connected to different machines and/or processes.
 
-**Pub/Sub** works pretty simple, you `subscribe to the channel => listen on all messages which comes to the channel => publish your messages to the channel`, basically this is almost all what you can do (also un subscribe from the channel).
+**Pub/Sub** works pretty simple, you `subscribe to the channel => listen on all messages which comes to the channel => publish your messages to the channel`, basically this is all.
 
 You can create as many channels as you want (you can create unique channels for each user). By cratering unique channel for each user you allow to make private communication with this user, for example you want to send just one message from one user to another, for that you can use private channel which is for example unique `user ID`.
 
