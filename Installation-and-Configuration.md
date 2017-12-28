@@ -93,7 +93,7 @@ function Worker() {
     socketServer.on('connection', (socket) => {})
 }
 ```
-*To note when you enable `secureProtocolOptions` your `http` server will be disabled automatically and only `https` will be available. On client side you will need to enable secure mode.*
+*To note when you enable `secureProtocolOptions` your `http` server will be disabled automatically and only `https` will be available. On client side you will need to change `ws` to `wss`.*
 
 ### Available configurations
 ```js
