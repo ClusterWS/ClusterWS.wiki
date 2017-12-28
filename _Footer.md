@@ -1,1 +1,1 @@
-***We would really appreciate if you give us stars (on all our client repositories) this will motivate us to work harder. Thank you very much.***
+***We would really appreciate if you give us stars (on all our repositories) this will motivate us to work harder. Thank you very much.***
