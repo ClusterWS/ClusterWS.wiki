@@ -36,7 +36,7 @@ const express = require('express')
 
 
 const clusterws = new ClusterWS({
-    // Here goes configuration (check all available at the bottom of document)
+    // Here goes configuration (check all available at the bottom of the document)
     worker: Worker
 })
 
