@@ -2,7 +2,7 @@ ClusterWS supports Machine Scale out of the box, that means you do not need to i
 
 To make it easier to understand we are going to provide `master` and `child` configuration.
 
-*Just to note we are going to do everything in one folder on one machine and call master server file `server.js` and child server file `server-child.js`, you can call it any way you want and build each server in it's own folders and execute on it is own machines.*
+*Note: We are going to do everything in one folder on one machine and call master server file `server.js` and child server file `server-child.js`, you can call it any way you want and build each server in it's own folders and execute on it's own machines.*
 
 ### 1. Create Main Server 
 First you will need to create main (`master: true`) server `server.js` with:
