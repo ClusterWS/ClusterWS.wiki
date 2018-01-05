@@ -2,27 +2,27 @@ ClusterWS supports Machine Scale out of the box, that means you do not need to i
 
 To make it easier to understand we are going to provide `master` and `child` configuration.
 
-*Note: We are going to do everything in one folder on one machine and call master server file `server.js` and child server file `server-child.js`, you can call it any way you want and build each server in it's own folders and execute on it's own machines.*
+*Note: We are going to do everything in one folder on one machine and call master server file `server.js` and child server file `server-child.js`, you can call it any way you want and build each server in its own folders and execute on its own machines.*
 
 ### 1. Create Main Server 
 First you will need to create main (`master: true`) server `server.js` with:
 ```js
-const ClusterWS = require('clusterws').ClusterWS
+const ClusterWS = require('clusterws')
 
 const clusterws = new ClusterWS({
      worker: Worker,
-     machineScale : {
+     scaleOptions: {
         master: true,
         port: 8888
      }
 })
 
 function Worker() { 
-    const httpServer = this.httpServer
-    const socketServer = this.socketServer
+    const wss = this.wss
+    const server = this.server
  
     // Listen on WebSocket connection
-    socketServer.on('connection', (socket) => {})
+    wss.on('connection', (socket) => {})
 }
 ```
 
@@ -30,24 +30,24 @@ function Worker() {
 Child server will be a bit different from `master` one, (we are going to do everything in one folder you can do it anywhere you want), so create `server-child.js`, also we will need to change default `port` and `brokerPort` as we are running on the same machine, if you will run `server.js` and `server-child.js` on different machines then you do not have to change:
 
 ```js
-const ClusterWS = require('clusterws').ClusterWS
+const ClusterWS = require('clusterws')
 
 const clusterws = new ClusterWS({
      port: 8001,
      brokerPort: 8002 ,
      worker: Worker,
-     machineScale : {
+     scaleOptions: {
         port: 8888,
         url: 'localhost'
      }
 })
 
 function Worker() { 
-    const httpServer = this.httpServer
-    const socketServer = this.socketServer
+    const wss = this.wss
+    const server = this.server
  
     // Listen on WebSocket connection
-    socketServer.on('connection', (socket) => {})
+    wss.on('connection', (socket) => {})
 }
 ```
 
@@ -62,7 +62,7 @@ node server.js
 node server-child.js
 ```
 
-Just to check that servers are connected you need to stop master server and check console for child servers, there should be message `Something went wrong, socket will be reconnected as soon as possible` and as soon as you start master server again you will get `Socket has been reconnected` message. 
+Just to check that servers are connected you need to stop the master server and check the console for child servers, there should be a message `Something went wrong, socket will be reconnected as soon as possible` and as soon as you start master server again you will get `Socket has been reconnected` message. 
 
 
 
