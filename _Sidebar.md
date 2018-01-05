@@ -1,3 +1,5 @@
+### English: 
+
 **1. [[Home]]**
 
 **2. [[Installation and Configuration]]**
@@ -9,5 +11,7 @@
 **5. [[Machine Scale]]**
 
 **6. [[Performance Tips]]**
+
+***Other languages will be added later***
 
 
