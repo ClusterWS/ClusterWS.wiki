@@ -59,7 +59,7 @@ function Worker() {
 The basic server implementation is ready, now you can type `node server.js` to start the server
 
 ### Secure Server Configuration
-To enable secure `https` connection you just have to add `secureProtocolOptions` in you server configuration object and expose `httpsServer` variable, the code will look like that (check the comments in the code for explanation):
+To enable secure `https` connection you just have to add `tlsOptions` in you server configuration object(check the comments in the code for explanation):
 ```js
 const ClusterWS = require('clusterws')
 
@@ -92,7 +92,7 @@ function Worker() {
     wss.on('connection', (socket) => {})
 }
 ```
-*To note when you enable `secureProtocolOptions` your `http` server will be disabled automatically and only `https` will be available. On client side you will need to change `ws` to `wss`.*
+*Note: when you enable `tlsOptions` don't forget to change url on client side from `ws` to `wss`.*
 
 ### Available configurations
 ```js
