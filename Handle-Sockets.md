@@ -1,10 +1,10 @@
-**ClusterWS** allows you to easily create and use scalable WebSockets, most of the code related to Websocket will be placed in `socketServer.on('connection', (socket) => {})` function from the set up guide. 
+**ClusterWS** allows you to easily create and use scalable WebSockets, most of the code related to Websocket will be placed in `wss.on('connection', (socket) => {})` function from the set up guide. 
 
 ### Listen on events from client 
 To listen on events which are send from client library user `on` method:
 ```js
 ....
-socketServer.on('connection', (socket) => {
+wss.on('connection', (socket) => {
     // Listen on method from client
     socket.on('myeventname', (data) => {
        // your code to execute on event
@@ -16,7 +16,7 @@ socketServer.on('connection', (socket) => {
 ClsuterWS reserved `on` events:
 ```js
 ....
-socketServer.on('connection', (socket) => {
+wss.on('connection', (socket) => {
     // disconnect event is called when client disconnects 
     // or server did not receive pong more than 2 times
     socket.on('disconnect', (code, reason) => {
@@ -35,7 +35,7 @@ socketServer.on('connection', (socket) => {
 To send message to the client library use `send` method:
 ```js
 ....
-socketServer.on('connection', (socket) => {
+wss.on('connection', (socket) => {
     // data can be any type you want
     socket.send('nameoftheevent', data)
 })
@@ -46,11 +46,11 @@ socketServer.on('connection', (socket) => {
 ***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
 ### Intercept/Verify connecting user
-You can verify user before user is connected to WebSocket by `socketServer.setMiddleware('verifyConnection', (info, callback)=>{})`
+You can verify user before user is connected to WebSocket by `wss.setMiddleware('verifyConnection', (info, callback)=>{})`
 ```js
-socketServer.setMiddleware('verifyConnection', (info, next)=>{
+wss.setMiddleware('verifyConnection', (info, next)=>{
      // you can stop connection by passing false in callback
-     next(false) // socketServer.on('connection') won't be called
+     next(false) // wss.on('connection') won't be called
 
      // or you can proceed it by passing true in callback
      next(true)
@@ -59,7 +59,7 @@ socketServer.setMiddleware('verifyConnection', (info, next)=>{
      console.log(info.origin) // ex: https://localhost
 })
 
-socketServer.on('connection', (socket) => {})
+wss.on('connection', (socket) => {})
 ```
 
 
