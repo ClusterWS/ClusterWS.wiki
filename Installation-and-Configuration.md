@@ -104,18 +104,20 @@ function Worker() {
     brokerPort: '{number} don't change if is't needed. (default 9346)',
     pingInterval: '{number} how often ping will be send to the client 'ms'. (default 20000)',
     useBinary: '{boolean} will send messages between server and client using binary. (default false) ',
-    scaleOptions: {
-        master: '{boolean} sets for the main server to which all other connects. (default false)',
-        port: '{number} port to which servers connect, port sets in master:true. (must be provided)',
-        url: '{string} provides only if it is not master:true, url to the master:true server. (optional)',
-        externalKey: '{string} uses for security reason. (optional)'
-    },
     tlsOptions:{
         key: '{string} certificates. (optional)',
         cert: '{string} certificates. (optional)',
         ca: '{string} certificates. (optional)',
         pfx: '{string} certificates. (optional)',
         passphrase: '{string} certificates. (optional)'
+    },
+
+    // used only for scaling across different machines
+    scaleOptions: {
+        master: '{boolean} sets for the main server to which all other connects. (default false)',
+        port: '{number} port to which servers connect, port sets in master:true. (must be provided)',
+        url: '{string} provides only if it is not master:true, url to the master:true server. (optional)',
+        externalKey: '{string} uses for security reason. (optional)'
     }
 }
 ```
