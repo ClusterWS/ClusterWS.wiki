@@ -10,7 +10,9 @@
 
 **5. [[Machine Scale]]**
 
-**6. [[Performance Tips]]**
+**6. [[TypeScript Requirements]]**
+
+**7. [[Performance Tips]]**
 
 ***Other languages will be added later***
 
