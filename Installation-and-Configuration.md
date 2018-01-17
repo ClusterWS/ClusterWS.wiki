@@ -91,30 +91,27 @@ const clusterws = new ClusterWS({
 ***Note:** when you enable `tlsOptions` don't forget to change url in the client side code from `ws://` to `wss://`. Otherwise, you won't be able to connect to the server.*
 
 ### ClusterWS Available Configurations
-```js
-{
-    worker: '{function} will scale across cores. (must be provided)',
-    workers: '{number} amount of workers/clusters. (default 1)',
-    port: '{number} port for your app. (default 80)',
-    restartWorkerOnFail: '{boolean} will automatically restart broken workers. (default false)',
-    brokerPort: '{number} don't change if is't needed. (default 9346)',
-    pingInterval: '{number} how often ping will be send to the client 'ms'. (default 20000)',
-    useBinary: '{boolean} will send messages between server and client using binary. (default false) ',
-    tlsOptions:{
-        key: '{string} certificates. (optional)',
-        cert: '{string} certificates. (optional)',
-        ca: '{string} certificates. (optional)',
-        pfx: '{string} certificates. (optional)',
-        passphrase: '{string} certificates. (optional)'
-    },
+* **port:** `{number}` port on which server will listen (default `80` or `443`).
+* **worker:**  `{function}` which will scale across workers (must be provided).
+* **workers:** `{number}` amount of workers/processes to create (default is `1`).
+* **restartWorkerOnFail:** `{boolean}` if u want to restart worker/process on fails (default `false`).
+* **brokerPort:** `{number}` port of the broker server dont change if you dont know why (default `9346`).
+* **pingInterval:** `{number}` how often ping will be send to the client (default `20000`).
+* **useBinary:** `{boolean}` will send all messages in binary, automatically enables on the client if server is true (default `false`).
+* **tlsOptions:** `{object}` enables `ssl (https)` options are the same as in node js https (optional).
+   * **key:** `{string}` certificate (optional).
+   * **cert:** `{string}` certificate (optional).
+   * **ca:** `{string}` certificate (optional).
+   * **pfx:** `{string}` certificate (optional).
+   * **passphrase:** `{string}` certificate (optional).
 
-    // used only for scaling across different machines
-    scaleOptions: {
-        master: '{boolean} sets for the main server to which all other connects. (default false)',
-        port: '{number} port to which servers connect, port sets in master:true. (must be provided)',
-        url: '{string} provides only if it is not master:true, url to the master:true server. (optional)',
-        externalKey: '{string} uses for security reason. (optional)'
-    }
-}
-```
+
+Option to scale ClusterWS across machines:
+* **scaleOptions:** `{object}` will connect to the master, or create master server (optional).
+   * **master:** `{boolean}` mark the server as master if true (default `false`).
+   * **port:** `{number}` will connect to this port if not master or create the server on this port if master is true (must be provided).
+   * **url:** `{string}` if the master is false you have to set url to the server which is master (must be provided / optional).
+   * **key:** `{string}` set this key the same across all of your server to make conenction secure and do not allow another server to connect to the master (optional).
+
+For more information about machine scale read [[Machine Scale]] guide.
 
