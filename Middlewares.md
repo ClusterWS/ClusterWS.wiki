@@ -17,7 +17,7 @@ wss.setMiddleware('verifyConnection', (info, next)=>{
 wss.on('connection', (socket) => {})
 ```
 
-### Intercept/verify Subscriptions to the channels 
+### Intercept/Verify Subscriptions to the channels 
 You can use ClusterWS middleware to intercept any subscriptions:
 ```js
 wss.setMiddleware('onsubscribe', (socket, channelName, next)=>{
