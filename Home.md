@@ -9,13 +9,12 @@
 
 You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/releases).
 
-### Client libraries:
+### Official Client libraries:
 * [Java](https://github.com/ClusterWS/ClusterWS-Client-Java)
 * [Swift](https://github.com/ClusterWS/ClusterWS-Client-Swift)
 * [JavaScript](https://github.com/ClusterWS/ClusterWS-Client-JS)
 
 ### ClusterWS Server Guides:
-
 1. [[Installation and Configuration]]
 2. [[Handle Sockets]]
 3. [[Pub/Sub System]]
