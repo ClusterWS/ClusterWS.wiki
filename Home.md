@@ -1,4 +1,4 @@
-<h2 align="center">ClusterWS</h2> 
+<h3 align="center">ClusterWS</h3> 
 <h6 align="center">Build Scalable Node.js WebSocket Applications</h6>
 
 <p align="center">
