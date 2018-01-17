@@ -45,6 +45,8 @@ wss.on('connection', (socket) => {
 *Try not to send events which starts with `#` or reserved `disconnect`, `connect`, `error` events.*
 ***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
+Check **[[Middlewares]]** for addition functionality.
+
 
 
   
