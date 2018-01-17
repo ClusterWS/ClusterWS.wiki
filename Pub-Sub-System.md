@@ -11,14 +11,5 @@ It is very easy to do, you just need to call `publish` method from `wss`:
 ```js
 wss.publish('any channel name', dataYouWantToPublish)
 ```
-### Intercept/verify Subscriptions to the channels 
-You can use ClusterWS middleware to intercept any subscriptions:
-```js
-wss.setMiddleware('onsubscribe', (socket, channelName, next)=>{
-      // Do socket/user validation in here
 
-      next(false) // will not allow the user to subscribe to the channel
-
-      next(true) // will subscribe user to the channel
-})
-```  
+Check **[[Middlewares]]** for addition functionality.
