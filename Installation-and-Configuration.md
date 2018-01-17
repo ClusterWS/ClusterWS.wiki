@@ -89,7 +89,7 @@ const clusterws = new ClusterWS({
 })
 ```
 
-***Note:** when you enable `tlsOptions` don't forget to change url in the client side code from `ws://` to `wss://`. Otherwise, you won't be able to connect to the server.*
+***Note:** when you enable `tlsOptions` don't forget to change url in the client side code from `ws://` to `wss://`. Otherwise, you won't be able to connect to the secure server.*
 
 ### ClusterWS Available Configurations
 * **port:** `{number}` port on which server will listen (default `80` or `443`).
