@@ -1,4 +1,4 @@
-Here you can find all middlewares which are supported in ClusterWS and which make more secure and easier to manage your server.
+Here you can find all middlewares which are supported in ClusterWS and which make more secure and easier to manage your ClusterWS servers.
 
 ### Intercept/Verify connecting user
 You can verify user before user is connected to WebSocket by `wss.setMiddleware('verifyConnection', (info, callback)=>{})`
