@@ -45,23 +45,6 @@ wss.on('connection', (socket) => {
 *Try not to send events which starts with `#` or reserved `disconnect`, `connect`, `error` events.*
 ***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
 
-### Intercept/Verify connecting user
-You can verify user before user is connected to WebSocket by `wss.setMiddleware('verifyConnection', (info, callback)=>{})`
-```js
-wss.setMiddleware('verifyConnection', (info, next)=>{
-     // you can stop connection by passing false in callback
-     next(false) // wss.on('connection') won't be called
-
-     // or you can proceed it by passing true in callback
-     next(true)
-
-     // you can use variable info to find different values and compare for example origin
-     console.log(info.origin) // ex: https://localhost
-})
-
-wss.on('connection', (socket) => {})
-```
-
 
 
   
