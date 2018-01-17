@@ -1,42 +1,46 @@
-Before you start installation of **ClusterWS** you will need to generate `npm` project with `npm init`, if you already have `package.json` then you can skip this part.
+### Prerequisites
+Make sure that you have `package.json`, if not then generate `npm` project with:
+```js
+npm init
+```
 
 ### Installation 
-To install **ClusterWS** simply run: 
+To install **ClusterWS** run: 
 ```js
 npm install --save clusterws
 ```
 
 ### Server Configuration
-ClusterWS supports regular `http` as well as secure `https` connection, you can find out about `https` in `Secure Server Configuration` block.
+**ClusterWS** supports regular `http` as well as secure `https` connection, you can find out about `https` in the `Add SSL(HTTPS) to the server` block farther below.
 
-To start developing your server you will need to create `server.js` file with the code below (check the comments in the code for explanation).
+To start developing your server you will need to create your main server file usually called as `server.js` with (explanation is in comments):
 ```js
 const ClusterWS = require('clusterws')
 
 const clusterws = new ClusterWS({
-    // Here goes configuration (check all available at the bottom of document)
-    worker: Worker
+    worker: Worker // Must be provided
+    // Other configurations are at the bottom of the document
 })
 
 function Worker() { 
+    // Get websocket server
     const wss = this.wss
+    // Get https server
     const server = this.server 
 
-    // Listen on WebSocket connection
+    // Listen on connections to websocket server
     wss.on('connection', (socket) => {})
 }
 ```
 
-You may also want to add library/framework to handle REST requests like `Express`, `Koa`, `Restify`, `...`.  You can do it like that (check the comments in the code for explanation).
+You also may want to add library/framework to handle REST requests like `Express`, `Koa`, `Restify`, `...`.  You can do it like that (explanation is in comments):
 ```js
 const ClusterWS = require('clusterws')
 
 // Import your library/framework
 const express = require('express')
 
-
 const clusterws = new ClusterWS({
-    // Here goes configuration (check all available at the bottom of the document)
     worker: Worker
 })
 
@@ -48,53 +52,42 @@ function Worker() {
     const app = express()
     app.get('/home', (req, res, next) => {})
 
-    // Connect ClusterWS and library/framework 
-    server.on('request', app) // this part depends on library/framework you use
+    // Connect ClusterWS http and yout library/framework 
+    server.on('request', app)
 
     // Listen on WebSocket connection
     wss.on('connection', (socket) => {})
 }
 ```
 
-The basic server implementation is ready, now you can type `node server.js` to start the server
+That is all what u have to do to create ClusterWS server. Now you can start server with
+```js
+node server.js
+```
+If u see blue letters in the console it means that everything is working fine.
 
-### Secure Server Configuration
-To enable secure `https` connection you just have to add `tlsOptions` in you server configuration object(check the comments in the code for explanation):
+### Add SSL(HTTPS) to the server
+To enable secure `ssl(https)` connection you just have to add `tlsOptions` to your configurations (explanation is in comments):
 ```js
 const ClusterWS = require('clusterws')
-
-// Import your library/framework
 const express = require('express')
 
 const clusterws = new ClusterWS({
-    // Here goes configuration (check available at the bottom of document)
     worker: Worker
+    // This will enable ssl
     tlsOptions: {
+       // You can pass the same as in node js https guide:
+       // https://nodejs.org/api/https.html
+       // example:
        key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
        cert: fs.readFileSync('./path-to-your-ssl/server-cert.pem'),
-       ca: fs.readFileSync('./path-to-your-ssl/ca') // this is optional 
     }
 })
-
-function Worker() { 
-    // Expose httpsServer variable
-    const wss = this.wss
-    const server = this.server
-
-    // Use your library/framework as you usually do
-    const app = express()
-    app.get('/home', (req, res, next) => {})
-
-    // Connect ClusterWS and library/framework use httpsServer 
-    server.on('request', app) // this part depends on library/framework you use
-
-    // Listen on WebSocket connection
-    wss.on('connection', (socket) => {})
-}
 ```
-*Note: when you enable `tlsOptions` don't forget to change url on client side from `ws` to `wss`.*
 
-### Available configurations
+*Note: when you enable `tlsOptions` don't forget to change url in the client side code from `ws://` to `wss://`. Otherwise, you won't be able to connect to the server.*
+
+### CLusterWS Available Configurations
 ```js
 {
     worker: '{function} will scale across cores. (must be provided)',
