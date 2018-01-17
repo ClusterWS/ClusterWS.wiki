@@ -72,6 +72,9 @@ To enable secure `ssl(https)` connection you just have to add `tlsOptions` to yo
 const ClusterWS = require('clusterws')
 const express = require('express')
 
+// Import fs to read certificates
+const fs = require('fs')
+
 const clusterws = new ClusterWS({
     worker: Worker
     // This will enable ssl
