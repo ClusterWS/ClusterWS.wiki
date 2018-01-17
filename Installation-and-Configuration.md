@@ -20,7 +20,7 @@ const ClusterWS = require('clusterws')
 
 const clusterws = new ClusterWS({
     worker: Worker // Must be provided
-    // Other configurations are at the bottom of the document
+    // All other configurations are at the bottom of the document
 })
 
 function Worker() { 
