@@ -15,6 +15,7 @@ npm install --save clusterws
 
 To start developing your server you will need to create your main server file which usually called as `server.js` with (explanation is in comments):
 ```js
+// Import clusterws
 const ClusterWS = require('clusterws')
 
 const clusterws = new ClusterWS({
