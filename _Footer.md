@@ -1,1 +1,1 @@
-***We would really appreciate if you give us stars (on all our repositories). For you give the star is not hard, but for us is a huge motivation to work harder and improve the project. Thank you very much 😄.***
+***We would really appreciate if you give us stars (on all our repositories). For you give the star is not hard, but for us is a huge motivation to work harder and improve the project. Thank you very much*** 😄.
