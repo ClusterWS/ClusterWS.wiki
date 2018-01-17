@@ -4,4 +4,4 @@ If you are developing your server with TypeScript and want to use ClusterWS, the
 npm install --save @types/node @types/uws
 ```
 
-Otherwise, you will get a compilation error, that typings are not found.
+Otherwise, you will get the compilation errors, about not found typings.
