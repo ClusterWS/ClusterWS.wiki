@@ -67,7 +67,7 @@ node server.js
 If u see blue letters in the console it means that everything is working fine.
 
 ### Add SSL (HTTPS)
-To enable secure `ssl(https)` connection you just have to add `tlsOptions` to your configurations (explanation is in comments):
+To enable secure `ssl (https)` connection you just have to add `tlsOptions` to your configurations (explanation is in comments):
 ```js
 const ClusterWS = require('clusterws')
 const express = require('express')
