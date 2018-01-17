@@ -60,7 +60,7 @@ function Worker() {
 }
 ```
 
-That is all what u have to do to create ClusterWS server. Now you can start server with
+That is all what u have to do to create **ClusterWS** server. Now you can start server with
 ```js
 node server.js
 ```
