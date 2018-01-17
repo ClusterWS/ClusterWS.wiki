@@ -76,7 +76,7 @@ const clusterws = new ClusterWS({
     worker: Worker
     // This will enable ssl
     tlsOptions: {
-       // You can pass the same as in node js https guide:
+       // You can pass the same options as in node js https guide:
        // https://nodejs.org/api/https.html
        // example:
        key: fs.readFileSync('./path-to-your-ssl/server-key.pem'),
