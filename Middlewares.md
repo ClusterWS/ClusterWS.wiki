@@ -35,7 +35,7 @@ wss.setMiddleware('onsubscribe', (socket, channel, next)=>{
 })
 ```  
 
-## Listen to all Publish methods
+## Listen to all Publish events
 You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
 ```js
 wss.setMiddleware('onpublish', (channel, data)=>{ 
