@@ -39,7 +39,7 @@ wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listene
 
 ## Listen to all Publish events
 You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
-```js
+```ts
 wss.setMiddleware('onpublish', (channel: string, data: any)=>{ 
     // channel: name of the channel
     // data: data which were published to the channel
@@ -48,7 +48,7 @@ wss.setMiddleware('onpublish', (channel: string, data: any)=>{
 
 ## Communicate between Workers and Machines
 You can communicate across all workers (including on other machines) through the private communication channel:
-```js
+```ts
 // Listen on messages from workers
 wss.setMiddleware('onMessageFromWorker', (data: any)=>{
     // execute any code on message form workers
