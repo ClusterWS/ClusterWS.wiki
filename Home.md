@@ -20,5 +20,4 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 3. **[[Pub/Sub System]]**
 4. **[[Machine Scale]]**
 5. **[[Middlewares]]**
-6. **[[TypeScript Requirements]]**
-7. **[[Performance Tips]]**
+6. **[[Performance Tips]]**
