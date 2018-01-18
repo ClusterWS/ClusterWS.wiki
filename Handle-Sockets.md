@@ -1,3 +1,5 @@
+#### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Handle-Sockets-TypeScript)
+
 Most of the code related to WebSocket communication usually will be placed in `wss.on('connection', (socket) => {})` this event is fired when a socket is connected to the WebSocket server.
 
 ### Listen on events from the client 
