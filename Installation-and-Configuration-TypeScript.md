@@ -1,3 +1,5 @@
+[JavaScript]() | [TypeScript]()
+
 ### Prerequisites
 Make sure that you have `package.json`, if not then generate `npm` project with:
 ```js
