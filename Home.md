@@ -15,10 +15,10 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 * [JavaScript](https://github.com/ClusterWS/ClusterWS-Client-JS)
 
 #### ClusterWS Server Guides:
-1. [[Installation and Configuration]]
-2. [[Handle Sockets]]
-3. [[Pub/Sub System]]
-4. [[Machine Scale]]
-5. [[Middlewares]]
-6. [[TypeScript Requirements]]
-7. [[Performance Tips]]
+1. **[[Installation and Configuration]]**
+2. **[[Handle Sockets]]**
+3. **[[Pub/Sub System]]**
+4. **[[Machine Scale]]**
+5. **[[Middlewares]]**
+6. **[[TypeScript Requirements]]**
+7. **[[Performance Tips]]**
