@@ -1,15 +1,12 @@
-In **ClusterWS**, **Pub/Sub System** is the only way to communicate between different users which are connected to different machines and/or processes.
+**ClusterWS Pub/Sub System** is the only way to communicate between different users which are connected to different machines and/or processes.
 
-**Pub/Sub** works pretty simple, you `subscribe to the channel => listen on all messages which come to the channel => publish your messages to the channel`, basically, this is all.
-
-You can create as many channels as you want (you can create unique channels for each user). By catering unique channel for each user you allow to make private communication with this user, for example, you want to send just one message from one user to another, for that you can use the private channel for more information check Client to Client communication guide from the client libraries.
-
-You can subscribe(create) channels only from the client libraries (not from the server), however, you have some functionality on the server to verify subscription(creation) and stop it if the wrong person will try to subscribe, also you can publish messages to any channels you want from the server.
+All main functionality is placed in Client Libraries as well as documentation. In **ClusterWS Server** you have a couple of things which you can do with Pub/Sub.
 
 ### Publish Message from Server to Channel
-It is very easy to do, you just need to call `publish` method from `wss`:
+To publish any messages to any channels you have to use `publish` method which is provided by `wss` WebSocket Server:
 ```js
-wss.publish('any channel name', dataYouWantToPublish)
+// data can be anything you want
+wss.publish('any channel name', data)
 ```
 
-Check **[[Middlewares]]** for addition functionality.
+There is also a way to allow or not allow to subscribe to the channels for specific users and communicate between workers in your server through a private channel (allow to build shared state). All of that you can find in **[[Middlewares]]** guide.
