@@ -4,7 +4,7 @@ Most of the code related to WebSocket communication usually will be placed in `w
 
 ### Listen on events from the client 
 To listen on events which are send from the client library user `on` method:
-```js
+```ts
 wss.on('connection', (socket: Socket) => {
     // Listen on method from client
     socket.on('myeventname', (data: any) => {
