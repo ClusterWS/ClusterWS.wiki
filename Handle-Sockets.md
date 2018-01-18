@@ -39,7 +39,7 @@ wss.on('connection', (socket) => {
 
 ***Note:** that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will scale, for communication between different clients use Pub/Sub system.*
 
-Check **[[Middlewares]]** guide for more information.
+Check **[[Middlewares]]** for some additional functionality.
  
 
 
