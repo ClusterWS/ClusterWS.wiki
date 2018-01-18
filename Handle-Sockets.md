@@ -1,52 +1,46 @@
-**ClusterWS** allows you to easily create and use scalable WebSockets, most of the code related to Websocket will be placed in `wss.on('connection', (socket) => {})` function from the set up guide. 
+Most of the code related to Websocket communication will be placed in `wss.on('connection', (socket) => {})`.
 
-### Listen on events from client 
-To listen on events which are send from client library user `on` method:
+### Listen on events from the client 
+To listen on events which are send from the client library user `on` method:
 ```js
-....
 wss.on('connection', (socket) => {
     // Listen on method from client
     socket.on('myeventname', (data) => {
        // your code to execute on event
     })
 })
-....
-```
-
-ClsuterWS reserved `on` events:
-```js
-....
-wss.on('connection', (socket) => {
-    // disconnect event is called when client disconnects 
-    // or server did not receive pong more than 2 times
-    socket.on('disconnect', (code, reason) => {
-       // your code to execute on disconnect event
-    })
-
-    // error event is called when some thing went wrong with socket
-    socket.on('error', (err) => {
-       // your code to execute on error event
-    })
-})
-....
 ```
 
 ### Send events to the client 
 To send message to the client library use `send` method:
 ```js
-....
 wss.on('connection', (socket) => {
-    // data can be any type you want
+    // you can send any type of data
     socket.send('nameoftheevent', data)
 })
-....
+```
+*Try not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error` events.*
+
+### ClsuterWS reserved events:
+```js
+wss.on('connection', (socket) => {
+    // disconnect event is called when client has been disconnected 
+    // or server did not receive pong more than 2 times
+    socket.on('disconnect', (code, reason) => {
+       // your code to execute on disconnect event
+    })
+
+    // error event is called when something went wrong with socket
+    socket.on('error', (err) => {
+       // your code to execute on error event
+    })
+})
 ```
 
-*Try not to send events which starts with `#` or reserved `disconnect`, `connect`, `error` events.*
-***Also to note that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not work at scale, for communication between different clients use Pub/Sub system.***
+***Note:** that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will scale, for communication between different clients use Pub/Sub system.*
 
-Check **[[Middlewares]]** for addition functionality.
-
+Check **[[Middlewares]]** guide for more information.
+ 
 
 
   
