@@ -1,4 +1,4 @@
-Most of the code related to Websocket communication will be placed in `wss.on('connection', (socket) => {})`.
+Most of the code related to WebSocket communication usually will be placed in `wss.on('connection', (socket) => {})` this event is fired when a socket is connected to the WebSocket server.
 
 ### Listen on events from the client 
 To listen on events which are send from the client library user `on` method:
