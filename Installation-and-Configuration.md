@@ -26,7 +26,7 @@ const clusterws = new ClusterWS({
 function Worker() { 
     // Get websocket server
     const wss = this.wss
-    // Get https server
+    // Get http/https server
     const server = this.server 
 
     // Listen on connections to websocket server
