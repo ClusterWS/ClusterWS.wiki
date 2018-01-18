@@ -1,4 +1,4 @@
-### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Installation-and-Configuration-TypeScript)
+#### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Installation-and-Configuration-TypeScript)
 
 ### Prerequisites
 Make sure that you have `package.json`, if not then generate `npm` project with:
