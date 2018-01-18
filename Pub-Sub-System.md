@@ -9,4 +9,4 @@ To publish any messages to any channels you have, use `publish` method which is 
 wss.publish('any channel name', data)
 ```
 
-There is also a way to allow or not allow to subscribe to the channels for specific users and communicate between workers in your server through a private channel (allow to build shared state). All of that you can find in **[[Middlewares]]** guide.
+There is also a way to allow or decline subscription to the channels for specific users and communicate between workers in your server through a private channel (allow to build shared state). All of that you can find in **[[Middlewares]]** guide.
