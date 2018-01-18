@@ -35,22 +35,24 @@ wss.setMiddleware('onsubscribe', (socket, channel, next)=>{
 })
 ```  
 
-### Catch all messages which are published to the channels 
-You can use ClusterWS middleware to catch all messages which are published to any channels:
+## Listen to all Publish methods
+You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
 ```js
 wss.setMiddleware('onpublish', (channel, data)=>{ 
-    // execute any code on message 
+    // channel: name of the channel
+    // data: data which were published to the channel
 })
 ```  
 
-### Communicate across Workers
-You can communicate across all workers with private communication channel:
+## Communicate between Workers and Machines
+You can communicate across all workers (including on other machines) through the private communication channel:
 ```js
-// Listen on messagess from workers
+// Listen on messages from workers
 wss.setMiddleware('onMessageFromWorker', (data)=>{
     // execute any code on message form workers
 })
 
-// Send message to all workers
+// Send message to all workers from current worker
+// you can call this method from everywhere in the server
 wss.sendToWorkers('Any message you want to send')
 ```  
