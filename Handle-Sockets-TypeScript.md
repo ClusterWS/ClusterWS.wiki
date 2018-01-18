@@ -15,7 +15,7 @@ wss.on('connection', (socket: Socket) => {
 
 ### Send events to the client 
 To send message to the client library use `send` method:
-```js
+```ts
 wss.on('connection', (socket: Socket) => {
     // you can send any type of data
     socket.send('nameoftheevent', data)
@@ -24,7 +24,7 @@ wss.on('connection', (socket: Socket) => {
 ***Note:** do not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error`.*
 
 ### ClsuterWS reserved events:
-```js
+```ts
 wss.on('connection', (socket: Socket) => {
     // disconnect event is called when client has been disconnected 
     // or server did not receive pong more than 2 times
