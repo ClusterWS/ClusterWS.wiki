@@ -48,6 +48,7 @@ import ClusterWS, { WSServer, Socket } from 'clusterws'
 
 // Import your library/framework
 import * as express from 'express'
+import { NextFunction, Request, Response} from 'express'
 
 const clusterws: ClusterWS = new ClusterWS({
     worker: Worker
@@ -59,7 +60,7 @@ function Worker(): void {
 
     // Use your library/framework as you usually do
     const app: express.Application = express()
-    app.get('/home', (req, res, next) => {})
+    app.get('/home', (req: Request, res: Response, next: NextFunction) => {})
 
     // Connect ClusterWS http and yout library/framework 
     server.on('request', app)
@@ -82,6 +83,7 @@ To enable secure `ssl (https)` connection you just have to add `tlsOptions` to y
 import { Server } from 'https'
 import ClusterWS, { WSServer, Socket } from 'clusterws'
 import * as express from 'express'
+import { NextFunction, Request, Response} from 'express'
 
 // Import fs to read certificates
 import * as fs from 'fs'
