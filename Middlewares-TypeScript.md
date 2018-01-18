@@ -3,7 +3,7 @@
 Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket: Socket) => {})`:
 ```ts
 // setMiddleware code
-wss.setMiddleware('middleware name', ()=>{})
+wss.setMiddleware('middleware name', () => {})
 
 // listen on connection to websocket server
 wss.on('connection', (socket: Socket) => {})
@@ -13,7 +13,7 @@ wss.on('connection', (socket: Socket) => {})
 ## Verify Connecting User 
 If in your application u want to verify if the user which is connecting to the WebSocket Server is the right one before the user is connected you can use `verifyConnection` middleware. 
 ```ts
-wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener)=>{
+wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener) => {
      // you can stop connection by passing false in callback
      next(false) // wss.on('connection') won't be called
 
@@ -28,7 +28,7 @@ wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener)=>{
 ## Verify Subscribing User 
 You can verify if the user is allowed to subscribe to the channel by using `onsubscribe` middleware:
 ```ts
-wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listener)=>{
+wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listener) => {
       // Do socket/user validation in here
 
       next(false) // will not allow the user to subscribe to the channel
@@ -40,7 +40,7 @@ wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listene
 ## Listen to all Publish events
 You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
 ```ts
-wss.setMiddleware('onpublish', (channel: string, data: any)=>{ 
+wss.setMiddleware('onpublish', (channel: string, data: any) => { 
     // channel: name of the channel
     // data: data which were published to the channel
 })
@@ -50,7 +50,7 @@ wss.setMiddleware('onpublish', (channel: string, data: any)=>{
 You can communicate across all workers (including on other machines) through the private communication channel:
 ```ts
 // Listen on messages from workers
-wss.setMiddleware('onMessageFromWorker', (data: any)=>{
+wss.setMiddleware('onMessageFromWorker', (data: any) => {
     // execute any code on message form workers
 })
 
