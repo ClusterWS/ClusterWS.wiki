@@ -12,9 +12,7 @@
 
 **6. [[Middlewares]]**
 
-**7. [[TypeScript Requirements]]**
-
-**8. [[Performance Tips]]**
+**7. [[Performance Tips]]**
 
 ***Other languages will be added later***
 
