@@ -19,7 +19,7 @@ wss.on('connection', (socket) => {
     socket.send('nameoftheevent', data)
 })
 ```
-*Try not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error` events.*
+***Note:** do not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error`.*
 
 ### ClsuterWS reserved events:
 ```js
