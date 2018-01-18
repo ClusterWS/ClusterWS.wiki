@@ -53,6 +53,6 @@ wss.setMiddleware('onMessageFromWorker', (data)=>{
 })
 
 // Send message to all workers from current worker
-// you can call this method from everywhere in the server
+// you can call this method from everywhere in the Worker server
 wss.sendToWorkers('Any message you want to send')
 ```  
