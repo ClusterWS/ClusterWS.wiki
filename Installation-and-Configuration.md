@@ -118,3 +118,33 @@ Option to scale ClusterWS across machines:
 
 For more information about machine scale read [[Machine Scale]] guide.
 
+## Version 2.0.0 docs (not released yet)
+### ClusterWS Available Configurations
+* **port:** `{number}` port on which server will listen (default `80` or `443`).
+* **worker:**  `{function}` which will scale across workers (must be provided).
+* **workers:** `{number}` amount of workers/processes to create (default is `1`).
+* **brokers:** `{number}` amount of broker/processes to create (default is `1`).
+* **restartWorkerOnFail:** `{boolean}` if u want to restart worker/process on fails (default `false`).
+* **brokersPorts:** `{number[]}` ports of the brokers server, don't change if you dont know why, will atomatically asign from 9340++ amount of brokers(default `[9340, ...]`).
+* **pingInterval:** `{number}` how often ping will be send to the client (default `20000`).
+* **useBinary:** `{boolean}` will send all messages in binary, automatically enables on the client if server is true (default `false`).
+* **tlsOptions:** `{object}` enables `ssl (https)` options are the same as in node js https (optional).
+   * **key:** `{string}` certificate (optional).
+   * **cert:** `{string}` certificate (optional).
+   * **ca:** `{string}` certificate (optional).
+   * **pfx:** `{string}` certificate (optional).
+   * **passphrase:** `{string}` certificate (optional).
+* **horizontalScaleOptions:** `{object}` will connect to the master, or create master server (optional).
+   * **masterOptions:** `{object}` configs for master process, only if you want to make this process master (optional).
+       * **port** `{number}` the port to which scaler process will be assigned and to which all other servers will need to connect (must be provided).
+       *  **tlsOptions:** `{object}` enables `ssl` on socket options are the same as in node js https (optional).
+           * **key:** `{string}` certificate (optional).
+           * **cert:** `{string}` certificate (optional).
+           * **ca:** `{string}` certificate (optional).
+           * **pfx:** `{string}` certificate (optional).
+           * **passphrase:** `{string}` certificate (optional).
+   * **brokersUrls:** `{string[]}` array of string with socket urls for masters server with ports (must be provided).
+   * **key:** `{string}` set this key the same across all of your servers to make connection secure and do not allow another server to connect to the master (optional).
+
+
+
