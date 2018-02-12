@@ -120,5 +120,7 @@ const clusterws = new ClusterWS({
    * **brokersUrls:** `{string[]}` array of string with socket urls for masters server with ports (must be provided).
    * **key:** `{string}` set this key to all your server servers will be tested agains this key to disconnect all unauthorized connections (optional).
 
+For more information about machine scale read [[Machine Scale]] guide.
+
 
 
