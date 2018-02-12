@@ -107,8 +107,9 @@ const clusterws: ClusterWS  = new ClusterWS({
 * **port:** `{number}` port on which server will listen (default `80` or `443`).
 * **worker:**  `{function}` which will scale across workers (must be provided).
 * **workers:** `{number}` amount of workers/processes to create (default is `1`).
+* **brokers:** `{number}` amount of broker/processes to create (default is `1`).
 * **restartWorkerOnFail:** `{boolean}` if u want to restart worker/process on fails (default `false`).
-* **brokerPort:** `{number}` port of the broker server dont change if you dont know why (default `9346`).
+* **brokersPorts:** `{number[]}` ports of the brokers server, don't change if you dont know why, will atomatically asign from 9340++ amount of brokers(default `[9340, ...]`).
 * **pingInterval:** `{number}` how often ping will be send to the client (default `20000`).
 * **useBinary:** `{boolean}` will send all messages in binary, automatically enables on the client if server is true (default `false`).
 * **tlsOptions:** `{object}` enables `ssl (https)` options are the same as in node js https (optional).
@@ -117,13 +118,16 @@ const clusterws: ClusterWS  = new ClusterWS({
    * **ca:** `{string}` certificate (optional).
    * **pfx:** `{string}` certificate (optional).
    * **passphrase:** `{string}` certificate (optional).
-
-
-Option to scale ClusterWS across machines:
-* **scaleOptions:** `{object}` will connect to the master, or create master server (optional).
-   * **master:** `{boolean}` mark the server as master if true (default `false`).
-   * **port:** `{number}` will connect to this port if not master or create the server on this port if master is true (must be provided).
-   * **url:** `{string}` if the master is false you have to set url to the server which is master (must be provided / optional).
-   * **key:** `{string}` set this key the same across all of your server to make conenction secure and do not allow another server to connect to the master (optional).
+* **horizontalScaleOptions:** `{object}` will connect to the master, or create master server (optional).
+   * **masterOptions:** `{object}` configs for master process, only if you want to make this process master (optional).
+       * **port** `{number}` the port to which scaler process will be assigned and to which all other servers will need to connect (must be provided).
+       *  **tlsOptions:** `{object}` enables `ssl` on socket options are the same as in node js https (optional).
+           * **key:** `{string}` certificate (optional).
+           * **cert:** `{string}` certificate (optional).
+           * **ca:** `{string}` certificate (optional).
+           * **pfx:** `{string}` certificate (optional).
+           * **passphrase:** `{string}` certificate (optional).
+   * **brokersUrls:** `{string[]}` array of string with socket urls for masters server with ports (must be provided).
+   * **key:** `{string}` set this key to all your server servers will be tested agains this key to disconnect all unauthorized connections (optional).
 
 For more information about machine scale read [[Machine Scale]] guide.
