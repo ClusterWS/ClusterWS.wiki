@@ -1,5 +1,7 @@
 #### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Middlewares-TypeScript)
 
+// This guide is updated to v 2.0.0 may not work with current version (please wait for short time till I update npm)
+
 Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket) => {})`:
 ```js
 // setMiddleware code
@@ -26,9 +28,9 @@ wss.setMiddleware('verifyConnection', (info, next) => {
 ```
 
 ## Verify Subscribing User 
-You can verify if the user is allowed to subscribe to the channel by using `onsubscribe` middleware:
+You can verify if the user is allowed to subscribe to the channel by using `onSubscribe` middleware:
 ```js
-wss.setMiddleware('onsubscribe', (socket, channel, next) => {
+wss.setMiddleware('onSubscribe', (socket, channel, next) => {
       // Do socket/user validation in here
 
       next(false) // will not allow the user to subscribe to the channel
@@ -38,13 +40,14 @@ wss.setMiddleware('onsubscribe', (socket, channel, next) => {
 ```  
 
 ## Listen to all Publish events
-You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
+You can use `onPublish` middleware to catch all the messages and channels to which they were published across all workers, servers. 
 ```js
-wss.setMiddleware('onpublish', (channel, data) => { 
+wss.setMiddleware('onPublish', (channel, data) => { 
     // channel: name of the channel
     // data: data which were published to the channel
 })
 ```  
+***Note:** you will get the message only if one of the users from this particular server is subscribed to this particular channel.*
 
 ## Communicate between Workers and Machines
 You can communicate across all workers (including on other machines) through the private communication channel:
@@ -56,5 +59,5 @@ wss.setMiddleware('onMessageFromWorker', (data) => {
 
 // Send message to all workers from current worker
 // you can call this method from everywhere in the Worker server
-wss.sendToWorkers('Any message you want to send')
+wss.publishToWorkers('Any message you want to send')
 ```  
