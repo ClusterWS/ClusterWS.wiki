@@ -26,9 +26,9 @@ wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener) => {
 ```
 
 ## Verify Subscribing User 
-You can verify if the user is allowed to subscribe to the channel by using `onsubscribe` middleware:
+You can verify if the user is allowed to subscribe to the channel by using `onSubscribe` middleware:
 ```ts
-wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listener) => {
+wss.setMiddleware('onSubscribe', (socket: Socket, channel: string, next: Listener) => {
       // Do socket/user validation in here
 
       next(false) // will not allow the user to subscribe to the channel
@@ -38,13 +38,14 @@ wss.setMiddleware('onsubscribe', (socket: Socket, channel: string, next: Listene
 ```  
 
 ## Listen to all Publish events
-You can use `onpublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
+You can use `onPublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
 ```ts
-wss.setMiddleware('onpublish', (channel: string, data: any) => { 
+wss.setMiddleware('onPublish', (channel: string, data: any) => { 
     // channel: name of the channel
     // data: data which were published to the channel
 })
 ```  
+***Note:** you will get the message only if one of the users from this particular server is subscribed to this particular channel.*
 
 ## Communicate between Workers and Machines
 You can communicate across all workers (including on other machines) through the private communication channel:
@@ -56,5 +57,5 @@ wss.setMiddleware('onMessageFromWorker', (data: any) => {
 
 // Send message to all workers from current worker
 // you can call this method from everywhere in the Worker server
-wss.sendToWorkers('Any message you want to send')
+wss.publishToWorkers('Any message you want to send to all workers on all machines')
 ```  
