@@ -144,7 +144,7 @@ For more information about machine scale read [[Machine Scale]] guide.
            * **pfx:** `{string}` certificate (optional).
            * **passphrase:** `{string}` certificate (optional).
    * **brokersUrls:** `{string[]}` array of string with socket urls for masters server with ports (must be provided).
-   * **key:** `{string}` set this key the same across all of your servers to make connection secure and do not allow another server to connect to the master (optional).
+   * **key:** `{string}` set this key to all your server servers will be tested agains this key to disconnect all unauthorized connections (optional).
 
 
 
