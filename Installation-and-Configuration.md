@@ -15,7 +15,7 @@ npm i --save clusterws
 ### Server Configuration
 **ClusterWS** supports regular `http` as well as secure `https` connection, you can find out about `https` in the `Add SSL (HTTPS)` section.
 
-To start developing your server you will need to create your main server file which usually called as `server.js` with code:
+To start developing your server you will need to create your main server file which usually called `server.js` with code:
 ```js
 // Import clusterws
 const ClusterWS = require('clusterws')
