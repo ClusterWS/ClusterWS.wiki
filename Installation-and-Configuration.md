@@ -9,7 +9,7 @@ npm init
 ### Installation 
 To install **ClusterWS** run: 
 ```js
-npm install --save clusterws
+npm i --save clusterws
 ```
 
 ### Server Configuration
