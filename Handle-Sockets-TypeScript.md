@@ -1,6 +1,6 @@
 #### [JavaScript](https://github.com/ClusterWS/ClusterWS/wiki/Handle-Sockets) | TypeScript
 
-Most of the code related to WebSocket will be placed in ```ts wss.on('connection', (socket: Socket) => {HERE})``` this event is fired when the socket is connected to the WebSocket server.
+Most of the code related to WebSocket will be placed in `wss.on('connection', (socket: Socket) => {HERE})` this event is fired when the socket is connected to the WebSocket server.
 
 ### Listen on events from the client 
 To listen on events which are send from the client library user `on` method provided by `socket`:
