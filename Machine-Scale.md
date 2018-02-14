@@ -1,4 +1,4 @@
-## This guide is outdated from version 2+ and will not work (will be updated soon)
+## This guide is outdated (will be updated soon). Does not work with v2+
 
 ClusterWS supports Machine Scale out of the box, that means you do not need to install anything, only make proper configurations for your servers.
 
