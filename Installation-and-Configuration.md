@@ -39,7 +39,13 @@ function Worker() {
 ```
 
 ### Add REST Library
-You also may want to add library/framework to handle REST requests like `Express`, `Koa`, `Restify`, `...`.  You can do it like that:
+You also may want to add library/framework to handle REST requests like `Express`, `Koa`, `Restify`, `...`. 
+You can do it like that:
+* First intall library with:
+```js
+npm i -save express // express is just an example
+```
+* Then add it to ClusterWS:
 ```js
 const ClusterWS = require('clusterws')
 
@@ -66,7 +72,9 @@ function Worker() {
 }
 ```
 
-That is all that you have to do to create Simple **ClusterWS** server. Now you can start your server with
+### Run Simple ClusterWS Server
+
+That is all that you have to do to create simple **ClusterWS** server. Now you can start your server with
 ```js
 node server.js
 ```
