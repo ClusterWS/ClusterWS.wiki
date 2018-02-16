@@ -40,5 +40,5 @@ wss.on('connection', (socket: Socket) => {
 ```
 ***Note:** that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
 
-Also, you can identify socket which is connected the server and allow or decline connection, check **[[Middlewares]]** guide for this functionality.
+Also, you can identify socket which is connected the server and allow or decline connection, check **[[Middleware Functions]]** guide for this functionality.
   
