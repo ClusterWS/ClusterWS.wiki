@@ -10,7 +10,7 @@
 
 **5. [[Machine Scale]]**
 
-**6. [[Middlewares]]**
+**6. [[Middleware Functions]]**
 
 **7. [[Performance Tips]]**
 
