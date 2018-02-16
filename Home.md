@@ -19,5 +19,5 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 2. **[[Handle Sockets]]**
 3. **[[Pub/Sub System]]**
 4. **[[Machine Scale]]**
-5. **[[Middlewares]]**
+5. **[[Middleware Functions]]**
 6. **[[Performance Tips]]**
