@@ -10,4 +10,4 @@ wss.publish('any channel name', data)
 ```
 ***Note:** you can `publish` message from any place in the server where you have access to the `wss`*
 
-More functionality available in **[[Middlewares]]** guide check it out.
+More functionality available in **[[Middleware Functions]]** guide check it out.
