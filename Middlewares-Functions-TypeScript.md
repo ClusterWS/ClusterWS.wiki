@@ -1,20 +1,19 @@
 #### [JavaScript](https://github.com/ClusterWS/ClusterWS/wiki/Middleware-Functions) | TypeScript
 
-Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket: Socket) => {})`:
+Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket: Socket): void => {})`, example:
 ```ts
 // setMiddleware code
-wss.setMiddleware('middleware name', () => {})
+wss.setMiddleware('middleware name', (): void => {})
 
 // listen on connection to websocket server
-wss.on('connection', (socket: Socket) => {})
-```
-***Note:** order is not important*
+wss.on('connection', (socket: Socket): void => {})
+``` 
 
 ## Verify Connecting User 
-If in your application u want to verify if the user which is connecting to the WebSocket Server is the right one before the user is connected you can use `verifyConnection` middleware. 
+If you want to verify the user which is trying to connect to the WebSocket Server you can use `verifyConnection` middleware function. 
 ```ts
-wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener) => {
-     // you can stop connection by passing false in callback
+wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener): void => {
+     // stop user from connecting to WebSocket Server
      next(false) // wss.on('connection') won't be called
 
      // or you can proceed it by passing true in callback
@@ -26,36 +25,37 @@ wss.setMiddleware('verifyConnection', (info: CustomObject, next: Listener) => {
 ```
 
 ## Verify Subscribing User 
-You can verify if the user is allowed to subscribe to the channel by using `onSubscribe` middleware:
+You can verify user which is trying to subscribe to the channels by using `onSubscribe` middleware function:
 ```ts
-wss.setMiddleware('onSubscribe', (socket: Socket, channel: string, next: Listener) => {
-      // Do socket/user validation in here
+wss.setMiddleware('onSubscribe', (socket: Socket, channel: string, next: Listener): void => {
+      // You can do validation in here
 
-      next(false) // will not allow the user to subscribe to the channel
+      // will not subscribe user to the channel
+      next(false) 
 
-      next(true) // will subscribe user to the channel
+      // will subscribe user to the channel
+      next(true) 
 })
 ```  
 
 ## Listen to all Publish events
-You can use `onPublish` middleware to catch all the messages and channels to which they were published across all workers, servers.
+You can use `onPublish` middleware function to catch all messages which are published to the channels (only if this channel exist on this particular server, worker)
 ```ts
-wss.setMiddleware('onPublish', (channel: string, data: any) => { 
+wss.setMiddleware('onPublish', (channel: string, data: any): void => { 
     // channel: name of the channel
     // data: data which were published to the channel
 })
 ```  
-***Note:** you will get the message only if one of the users from this particular server is subscribed to this particular channel.*
 
 ## Communicate between Workers and Machines
-You can communicate across all workers (including on other machines) through the private communication channel:
+You can communicate across all workers (including on the other machines) through the private communication channel:
 ```ts
 // Listen on messages from workers
-wss.setMiddleware('onMessageFromWorker', (data: any) => {
+wss.setMiddleware('onMessageFromWorker', (data: any): void => {
     // execute any code on message form workers
 })
 
-// Send message to all workers from current worker
-// you can call this method from everywhere in the Worker server
+// Send message to all workers including current one
+// you can call this method from everywhere in your code
 wss.publishToWorkers('Any message you want to send to all workers on all machines')
 ```  
