@@ -10,10 +10,10 @@ wss.on('connection', (socket) => {})
 ```
 
 ## Verify Connecting User 
-If in you want to verify the user which is connecting to the WebSocket Server before user is connected you can use `verifyConnection` middleware function. 
+If you want to verify the user which is trying to connect to the WebSocket Server you can use `verifyConnection` middleware function. 
 ```js
 wss.setMiddleware('verifyConnection', (info, next) => {
-     // stop user from connection to WebSocket
+     // stop user from connecting to WebSocket Server
      next(false) // wss.on('connection') won't be called
 
      // or you can proceed it by passing true in callback
