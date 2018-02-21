@@ -1,7 +1,7 @@
 #### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Installation-and-Configuration-TypeScript)
 
 - [Prerequisites](###Prerequisites)
-- [Add REST Library](###Add-REST-Library)
+- [Add REST Library](#Add-REST-Library)
 
 ### Prerequisites
 Make sure that you have `package.json`, if not then generate `npm` project with:
