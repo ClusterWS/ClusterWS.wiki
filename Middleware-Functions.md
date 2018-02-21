@@ -8,13 +8,12 @@ wss.setMiddleware('middleware name', () => {})
 // listen on connection to websocket server
 wss.on('connection', (socket) => {})
 ```
-***Note:** order is not important*
 
-## Verify Connecting User 
-If in your application u want to verify if the user which is connecting to the WebSocket Server is the right one before the user is connected you can use `verifyConnection` middleware. 
+## - Verify Connecting User 
+If in you want to verify the user which is connecting to the WebSocket Server before user is connected you can use `verifyConnection` middleware function. 
 ```js
 wss.setMiddleware('verifyConnection', (info, next) => {
-     // you can stop connection by passing false in callback
+     // stop user from connection to WebSocket
      next(false) // wss.on('connection') won't be called
 
      // or you can proceed it by passing true in callback
@@ -25,37 +24,38 @@ wss.setMiddleware('verifyConnection', (info, next) => {
 })
 ```
 
-## Verify Subscribing User 
-You can verify if the user is allowed to subscribe to the channel by using `onSubscribe` middleware:
+## - Verify Subscribing User 
+You can verify user which is trying to subscribe to the channels by using `onSubscribe` middleware function:
 ```js
 wss.setMiddleware('onSubscribe', (socket, channel, next) => {
-      // Do socket/user validation in here
+      // You can do validation in here
 
-      next(false) // will not allow the user to subscribe to the channel
+      // will not subscribe user to the channel
+      next(false) 
 
-      next(true) // will subscribe user to the channel
+      // will subscribe user to the channel
+      next(true) 
 })
 ```  
 
-## Listen to all Publish events
-You can use `onPublish` middleware to catch all the messages and channels to which they were published across all workers, servers. 
+## - Listen to all Publish events
+You can use `onPublish` middleware function to catch all messages which are published to the channels (only if this channel exist on this particular server, worker)
 ```js
 wss.setMiddleware('onPublish', (channel, data) => { 
     // channel: name of the channel
-    // data: data which were published to the channel
+    // data: data which is published to the channel
 })
 ```  
-***Note:** you will get the message only if one of the users from this particular server is subscribed to this particular channel.*
 
-## Communicate between Workers and Machines
-You can communicate across all workers (including on other machines) through the private communication channel:
+## - Communicate between Workers and Machines
+You can communicate across all workers (including on the other machines) through the private communication channel:
 ```js
 // Listen on messages from workers
 wss.setMiddleware('onMessageFromWorker', (data) => {
     // execute any code on message form workers
 })
 
-// Send message to all workers from current worker
-// you can call this method from everywhere in the Worker server
+// Send message to all workers including current one
+// you can call this method from everywhere in your code
 wss.publishToWorkers('Any message you want to send')
 ```  
