@@ -1,6 +1,6 @@
 #### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Middlewares-TypeScript)
 
-Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket) => {})`:
+Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket) => {})`, example:
 ```js
 // setMiddleware code
 wss.setMiddleware('middleware name', () => {})
