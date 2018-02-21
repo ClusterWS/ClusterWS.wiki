@@ -5,8 +5,8 @@
 - [Installation](#installation)
 - [Server Configuration](#server-configuration)
 - [Add REST Library](#add-rest-library)
-- [Run Simple ClusterWS Server](run-simple-clusterws-server)
-- [Add SSL (HTTPS)](add-ssl-(https))
+- [Run Simple ClusterWS Server](#run-simple-clusterws-server)
+- [Add SSL (HTTPS)](#add-ssl-(https))
 
 ### Prerequisites
 Make sure that you have `package.json`, if not then generate `npm` project with:
