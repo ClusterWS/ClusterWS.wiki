@@ -1,4 +1,4 @@
-**ClusterWS* supports Horizontal Scaling out of the box. You just need to make proper configuration to enable scaling.
+**ClusterWS** supports Horizontal Scaling out of the box. You just need to make proper configuration to enable scaling.
 
 The main concept of Horizontal Scaling is that each of your servers can be `Master Server` and all of your servers should be `Child Server`.
 
