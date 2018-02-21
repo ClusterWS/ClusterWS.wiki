@@ -1,4 +1,9 @@
-#### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Handle-Sockets-TypeScript)
+#### JavaScript | [TypeScript](https://github.com/ClusterWS/ClusterWS/wiki/Handle-Sockets-TypeScript)\
+
+**Page Content:** 
+- [Listen on events from the client ](#listen-on-events-from-the-client)
+- [Send events to the client](#send-events-to-the-client)
+- [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
 
 Most of the code related to WebSocket will be placed in `wss.on('connection', (socket) => {HERE})` this event is fired when the socket is connected to the WebSocket server.
 
