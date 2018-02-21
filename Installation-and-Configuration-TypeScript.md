@@ -49,7 +49,7 @@ function Worker(): void {
     const server: Server = this.server
     
     // Listen on connections to websocket server
-    wss.on('connection', (socket: Socket) => {})
+    wss.on('connection', (socket: Socket): void => {})
 }
 ```
 
@@ -80,13 +80,13 @@ function Worker(): void {
 
     // Use your library/framework as you usually do
     const app: express.Application = express()
-    app.get('/home', (req: Request, res: Response, next: NextFunction) => {})
+    app.get('/home', (req: Request, res: Response, next: NextFunction): void => {})
 
     // Connect ClusterWS and your library/framework 
     server.on('request', app)
 
     // Listen on connections to websocket server
-    wss.on('connection', (socket: Socket) => { })
+    wss.on('connection', (socket: Socket): void => { })
 }
 ```
 
