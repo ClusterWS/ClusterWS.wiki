@@ -9,7 +9,7 @@ wss.setMiddleware('middleware name', () => {})
 wss.on('connection', (socket) => {})
 ```
 
-## - Verify Connecting User 
+## Verify Connecting User 
 If in you want to verify the user which is connecting to the WebSocket Server before user is connected you can use `verifyConnection` middleware function. 
 ```js
 wss.setMiddleware('verifyConnection', (info, next) => {
@@ -24,7 +24,7 @@ wss.setMiddleware('verifyConnection', (info, next) => {
 })
 ```
 
-## - Verify Subscribing User 
+## Verify Subscribing User 
 You can verify user which is trying to subscribe to the channels by using `onSubscribe` middleware function:
 ```js
 wss.setMiddleware('onSubscribe', (socket, channel, next) => {
@@ -38,7 +38,7 @@ wss.setMiddleware('onSubscribe', (socket, channel, next) => {
 })
 ```  
 
-## - Listen to all Publish events
+## Listen to all Publish events
 You can use `onPublish` middleware function to catch all messages which are published to the channels (only if this channel exist on this particular server, worker)
 ```js
 wss.setMiddleware('onPublish', (channel, data) => { 
@@ -47,7 +47,7 @@ wss.setMiddleware('onPublish', (channel, data) => {
 })
 ```  
 
-## - Communicate between Workers and Machines
+## Communicate between Workers and Machines
 You can communicate across all workers (including on the other machines) through the private communication channel:
 ```js
 // Listen on messages from workers
