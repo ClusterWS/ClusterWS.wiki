@@ -8,7 +8,7 @@
 
 **4. [[Pub/Sub System]]**
 
-**5. [[Machine Scale]]**
+**5. [[Horizontal (Machine) Scale]]**
 
 **6. [[Middleware Functions]]**
 
