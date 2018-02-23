@@ -155,4 +155,4 @@ const clusterws: ClusterWS = new ClusterWS(configurations)
    * **brokersUrls:** `{string[]}` array of urls to all `Scaler` processes on all servers, exclude url to the current server `Scaler` process if you have one (must be provided).
    * **key:** `{string}` set this key to all your servers, servers will be tested agains this key to disconnect all unauthorized connections (optional).
 
-For more information about `horizontalScaleOptions` read [[Machine Scale]] guide.
+For more information about `horizontalScaleOptions` read [[Horizontal (Machine) Scale]] guide.
