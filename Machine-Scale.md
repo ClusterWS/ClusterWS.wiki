@@ -108,7 +108,7 @@ All of your servers will be connected together and if on user from one server il
 
 To support the concept we are going to make `server2.js` Master as well as `server1.js`:
 
-## `server2.js`
+## `server2.js` - **Master & Child Server**:
 ```js
 const ClusterWS = require('clusterws')
 
@@ -136,7 +136,7 @@ Note that we still have connection to our `server1.js`
 
 Now we have opened a second Master server and we need to add connection to this second Master from all other server:
 
-## `server1.js`
+## `server1.js` - **Master & Child Server**:
 ```js
 const ClusterWS = require('clusterws')
 
@@ -161,8 +161,7 @@ function Worker() {
 }
 ```
 
-## `server3.js`
-
+## `server3.js` - **Child Server**:
 
 ```js
 const ClusterWS = require('clusterws')
