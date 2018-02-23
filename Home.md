@@ -18,6 +18,6 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 1. **[[Installation and Configuration]]**
 2. **[[Handle Sockets]]**
 3. **[[Pub/Sub System]]**
-4. **[[Machine Scale]]**
+4. **[[Horizontal (Machine) Scale]]**
 5. **[[Middleware Functions]]**
 6. **[[Performance Tips]]**
