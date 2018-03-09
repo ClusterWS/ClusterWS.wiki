@@ -113,6 +113,7 @@ const clusterws = new ClusterWS({
 
 ### ClusterWS Available Configurations
 * **port:** `{number}` port on which master server will listen to (default `80` or `443`).
+* **host:** `{string}` IP of the host (default null/standard) (test option). 
 * **worker:**  `{function}` function which will scale across different workers (must be provided).
 * **workers:** `{number}` amount of worker processes to create (default is `1`).
 * **brokers:** `{number}` amount of broker processes to create (default is `1`).
