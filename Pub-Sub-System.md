@@ -1,9 +1,9 @@
 **ClusterWS Pub/Sub System** is the only way to communicate between different users which are connected to different machines and/or processes.
 
-All main functionality of **Pub/Sub System** has placed in the Client Libraries as well as documentation.
+All main functionality of **Pub/Sub System** has been placed in the Client Libraries as well as documentation.
 
-### Publish Message from the Server to the Channels
-To publish any messages to any channels you want, use `publish` method which is provided by `wss` (WebSocket Server):
+### Publish Message from the Server to any Channels
+To publish any messages to any channels use `publish` method which is provided by `wss` (WebSocket Server):
 ```js
 // data can be anything you want
 wss.publish('any channel name', data)
