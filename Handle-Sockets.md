@@ -4,6 +4,7 @@
 - [Listen on events from the client ](#listen-on-events-from-the-client)
 - [Send events to the client](#send-events-to-the-client)
 - [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
+- [All Available Socket Functions](#all-available-socket-functions)
 
 Most of the code related to WebSocket will be placed in `wss.on('connection', (socket) => {HERE})` this event is fired when the socket is connected to the WebSocket server.
 
@@ -43,6 +44,21 @@ wss.on('connection', (socket) => {
     })
 })
 ```
+
+### All Available Socket Functions:
+```js
+// Listen on events from the client
+socket.on(event, listener)
+
+// Send data to the socket client
+socket.send(event, message)
+
+// Close socket connection
+socket.disconnect(code?, reason?)
+```
+
+
+
 ***Note:** that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
 
 Also, you can identify socket which is connected the server and allow or decline connection, check **[[Middleware Functions]]** guide for this functionality.
