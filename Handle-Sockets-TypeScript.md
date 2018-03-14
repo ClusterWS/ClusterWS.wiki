@@ -46,7 +46,7 @@ wss.on('connection', (socket: Socket): void => {
 ```
 
 ### All Available Socket Functions:
-```js
+```ts
 // Listen on events from the client
 socket.on(event: string, listener: Listener)
 
