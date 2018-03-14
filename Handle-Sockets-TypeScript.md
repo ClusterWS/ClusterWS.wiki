@@ -6,7 +6,11 @@
 - [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
-Most of the code related to WebSocket will be placed in `wss.on('connection', (socket: Socket): void => {HERE})` this event is fired when the socket is connected to the WebSocket server.
+Most of the code related to WebSocket will be placed in 
+```ts 
+wss.on('connection', (socket: Socket): void => {HERE})
+```
+this event is fired when the socket is connected to the WebSocket server.
 
 ### Listen on events from the client 
 To listen on events which are send from the client library user `on` method provided by `socket`:
