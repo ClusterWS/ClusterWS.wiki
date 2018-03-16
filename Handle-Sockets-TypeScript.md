@@ -3,7 +3,7 @@
 **Page Content:** 
 - [Listen on events from the client ](#listen-on-events-from-the-client)
 - [Send events to the client](#send-events-to-the-client)
-- [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
+- [ClusterWS Server reserved events](#clusterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
 ***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
@@ -15,7 +15,7 @@ wss.on('connection', (socket: Socket): void => {HERE})
 this event is fired when the WebSocket is connected to the WebSocket server.
 
 ### Listen on events from the client 
-To listen on events which are send from the client library user `on` method provided by `socket`:
+To listen on events which are send from the client library use `on` method provided by `socket`:
 ```ts
 wss.on('connection', (socket: Socket): void => {
     // Listen on method from client
@@ -35,7 +35,7 @@ wss.on('connection', (socket: Socket): void => {
 ```
 ***Note:** do not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error`.*
 
-### ClsuterWS Server reserved events:
+### ClusterWS Server reserved events:
 ```ts
 wss.on('connection', (socket: Socket): void => {
     // disconnect event is called when client has been disconnected 
