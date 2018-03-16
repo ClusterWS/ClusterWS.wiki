@@ -3,7 +3,7 @@
 **Page Content:** 
 - [Listen on events from the client ](#listen-on-events-from-the-client)
 - [Send events to the client](#send-events-to-the-client)
-- [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
+- [ClusterWS Server reserved events](#clusterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
 ***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
