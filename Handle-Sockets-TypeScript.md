@@ -6,7 +6,7 @@
 - [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
-***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system. **Medium Article with an example will be added soon***
+***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
 
 Most of the code related to WebSocket will be placed in 
 ```ts 
