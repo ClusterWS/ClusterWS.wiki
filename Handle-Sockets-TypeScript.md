@@ -6,6 +6,8 @@
 - [ClsuterWS Server reserved events](#clsuterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
+***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
+
 Most of the code related to WebSocket will be placed in 
 ```ts 
 wss.on('connection', (socket: Socket): void => {HERE})
@@ -60,8 +62,5 @@ socket.send(event: string, message: Message)
 // Close socket connection
 socket.disconnect(code?: number, reason?: string)
 ```
-
-***Note:** that `send` method allows only direct communication `server <-> client`, don't use `send` event to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
-
 Also, you can identify socket which is connected the server and allow or decline connection, check **[[Middleware Functions]]** guide for this functionality.
   
