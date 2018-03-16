@@ -15,7 +15,7 @@ wss.on('connection', (socket) => {HERE})
 this event is fired when the WebSocket is connected to the WebSocket server.
 
 ### Listen on events from the client 
-To listen on events which are send from the client library user `on` method provided by `socket`:
+To listen on events which are send from the client library use `on` method provided by `socket`:
 ```js
 wss.on('connection', (socket) => {
     // Listen on method from client
