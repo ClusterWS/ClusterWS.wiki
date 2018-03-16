@@ -35,7 +35,7 @@ wss.on('connection', (socket) => {
 ```
 ***Note:** do not to send events which starts with `#` or reserved events such as `disconnect`, `connect`, `error`.*
 
-### ClsuterWS Server reserved events:
+### ClusterWS Server reserved events:
 ```js
 wss.on('connection', (socket) => {
     // disconnect event is called when client has been disconnected 
