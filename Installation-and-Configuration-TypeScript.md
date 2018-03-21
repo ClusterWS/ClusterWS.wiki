@@ -57,7 +57,7 @@ function Worker(): void {
 You also may want to add library/framework to handle REST requests like `Express`, `Koa`, `Restify`, `...`.  You can do it like that:
 * First install the library with:
 ```js
-npm i -save express  @types/express // express is just an example
+npm i --save express  @types/express // express is just an example
 ```
 * Then add it to **ClusterWS**:
 ```ts
