@@ -52,7 +52,7 @@ You also may want to add library/framework to handle REST requests like `Express
 You can do it like that:
 * First install the library with:
 ```js
-npm i -save express // express is just an example
+npm i --save express // express is just an example
 ```
 * Then add it to **ClusterWS**:
 ```js
