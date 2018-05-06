@@ -5,7 +5,7 @@
  <img src="https://cdn.rawgit.com/goriunov/159120ca6a883d8d4e75543ec395d361/raw/d22028ecc726d7d3cc30a2a85cc7cc454b0afada/clusterws.svg" width="400">
 </p>
 
-***Lightweight, fast and powerful** framework for building **horizontally & vertically scalable** WebSocket applications in Node.js. ClusterWS uses [uWebSockets](https://github.com/uNetworking/uWebSockets) - one of the most lightweight, efficient & scalable WebSocket library.*
+***Lightweight, fast and powerful** framework for building **scalable** WebSockets applications in Node.js. ClusterWS uses [uWebSockets](https://github.com/uNetworking/uWebSockets) - one of the most lightweight, efficient & scalable WebSocket library.*
 
 You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/releases).
 
