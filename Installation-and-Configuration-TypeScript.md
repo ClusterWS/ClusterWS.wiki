@@ -15,9 +15,9 @@ Make sure that you have `package.json`, if not then generate `npm` project with:
 npm init
 ```
 
-Install typings for `Node` and `uWS`:
+Install typings for `Node`:
 ```js
-npm i --save @types/node @types/uws
+npm i --save @types/node
 ```
 
 ### Installation 
@@ -144,6 +144,9 @@ const clusterws: ClusterWS = new ClusterWS(configurations)
    * **ca:** `{string}` certificate (optional).
    * **pfx:** `{string}` certificate (optional).
    * **passphrase:** `{string}` certificate (optional).
+* **encodeDecodeEngine:** `{object}` allow to implement custom encode decode system for your messages (optional).
+   * **encode:** `{function}` function which gets `message` as param and must return message back (after encoding).
+   * **decode:** `{function}` function which gets `message` as param and must return message back (after decoding).
 * **horizontalScaleOptions:** `{object}` options to scale across different machines (optional).
    * **masterOptions:** `{object}` options if you want to make the current server as one of the masters (optional).
        * **port** `{number}` port to current server `Scaler` process to which all other servers will need to connect (must be provided).
