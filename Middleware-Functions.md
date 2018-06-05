@@ -6,6 +6,8 @@
 - [Listen to all Publish events on the Server](#listen-to-all-publish-events)
 - [Communicate between Workers and Machines](#communicate-between-workers-and-machines)
 
+***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+
 Here you can find all middlewares which are supported in **ClusterWS**. `setMiddleware` function should be called outside of `wss.on('connection', (socket) => {})`, example:
 ```js
 // setMiddleware code
