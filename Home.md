@@ -7,9 +7,9 @@
 
 ***Lightweight, fast and powerful** framework for building **scalable** WebSockets applications in Node.js. ClusterWS uses [uWebSockets](https://github.com/uNetworking/uWebSockets) - one of the most lightweight, efficient & scalable WebSocket library.*
 
-***CHANGELOG is available in [Releases](https://github.com/ClusterWS/ClusterWS/releases).***
+*CHANGELOG is available in [Releases](https://github.com/ClusterWS/ClusterWS/releases).*
 
-***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+*Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).*
 
 #### Official Client Libraries:
 * **[Java](https://github.com/ClusterWS/ClusterWS-Client-Java)**
