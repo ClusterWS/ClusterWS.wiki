@@ -14,6 +14,8 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 * **[Swift](https://github.com/ClusterWS/ClusterWS-Client-Swift)**
 * **[JavaScript](https://github.com/ClusterWS/ClusterWS-Client-JS)**
 
+***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+
 #### ClusterWS Server Guides:
 1. **[[Installation and Configuration]]**
 2. **[[Handle Sockets]]**
@@ -21,5 +23,3 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 4. **[[Horizontal (Machine) Scale]]**
 5. **[[Middleware Functions]]**
 6. **[[Performance Tips]]**
-
-### You can find some examples on how to use ClusterWS in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).
