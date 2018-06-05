@@ -6,6 +6,8 @@
 - [ClusterWS Server reserved events](#clusterws-server-reserved-events)
 - [All Available Socket Functions](#all-available-socket-functions)
 
+***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+
 ***Note:** that `send` method allows only direct  `server <-> client` communication, don't use `send` method to communicate between different clients as it will not scale, for communication between different clients use `Pub/Sub` system.*
 
 Most of the code related to WebSocket will be placed in 
