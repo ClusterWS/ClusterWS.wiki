@@ -9,6 +9,8 @@
 - [Add SSL (HTTPS)](#add-ssl-https)
 - [ClusterWS Available Configurations](#clusterws-available-configurations)
 
+***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+
 ### Prerequisites
 Make sure that you have `package.json`, if not then generate `npm` project with:
 ```js
