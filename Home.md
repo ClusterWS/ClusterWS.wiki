@@ -22,4 +22,4 @@ You can find CHANGELOG in [Releases](https://github.com/ClusterWS/ClusterWS/rele
 5. **[[Middleware Functions]]**
 6. **[[Performance Tips]]**
 
-### You can find some example how to use ClusterWS in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).
+### You can find some examples on how to use ClusterWS in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).
