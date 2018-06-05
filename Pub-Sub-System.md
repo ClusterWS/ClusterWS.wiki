@@ -1,5 +1,7 @@
 **ClusterWS Pub/Sub System** is the only way to communicate between different users which are connected to different machines and/or processes.
 
+***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
+
 All main functionality of **Pub/Sub System** has been placed in the Client Libraries as well as documentation.
 
 ### Publish Message from the Server to any Channels
