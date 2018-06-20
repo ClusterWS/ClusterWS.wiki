@@ -15,8 +15,8 @@ wss.publish('any channel name', data)
 ### Listen to any channels
 You can use `setWatcher` function to listen on any channel you want:
 ```js
-// ! be careful do not execute on connection event without understanding what you are doing
-// as it will create new listener to the same channel on each new connection
+// ! be careful do not execute on connection event without understanding what you 
+// are doing as it will create new listener to the same channel on each new connection
 wss.setWatcher('channel name', (message) => { 
    // your code to execute on message
 })
