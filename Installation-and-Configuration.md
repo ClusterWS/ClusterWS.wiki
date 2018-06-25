@@ -45,7 +45,7 @@ function Worker() {
     const server = this.server 
 
     // Listen on connections to websocket server
-    wss.on('connection', (socket) => {})
+    wss.on('connection', (socket, req) => {})
 }
 ```
 
@@ -79,7 +79,7 @@ function Worker() {
     server.on('request', app)
 
     // Listen on WebSocket connection
-    wss.on('connection', (socket) => {})
+    wss.on('connection', (socket, req) => {})
 }
 ```
 
