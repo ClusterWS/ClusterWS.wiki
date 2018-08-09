@@ -3,8 +3,11 @@
 **Page Content:** 
 - [Verify Connecting User](#verify-connecting-user)
 - [Verify Subscribing User](#verify-subscribing-user)
+- [On Unsubscribe](#unsubscribe)
+- [On Channel Open and Close](#on-channel-open-and-close)
 - [Listen to all Publish events on the Server](#listen-to-all-publish-events)
 - [Communicate between Workers and Machines](#communicate-between-workers-and-machines)
+- [Pre-process message on receive](#pre-process-message-on-receive)
 
 ***Examples are available in [ClusterWS-Examples repository](https://github.com/ClusterWS/ClusterWS-Examples).***
 
@@ -44,7 +47,28 @@ wss.setMiddleware('onSubscribe', (socket, channel, next) => {
       // will subscribe user to the channel
       next(true) 
 })
-```  
+```
+
+## On Unsubscribe 
+Event is fired when socket is unsubscribed from the some channel
+```js
+wss.setMiddleware('onUnsubscribe', (socket, channel) => {
+ // socket: client which has unsubscribed from the channel
+ // channel: name of the channel
+})
+```
+
+## On Channel Open and Close
+You can perform some actions at the time when first user (in that particular worker) subscribe to the channel (open new channel) or when the last user (in that particular worker) unsubscribe from the channel (destroy channel).
+```js
+wss.setMiddleware('onChannelOpen', (channel) => {
+ // channel: name of the channel
+})
+
+wss.setMiddleware('onChannelClose', (channel) => {
+ // channel: name of the channel
+})
+```
 
 ## Listen to all Publish events
 You can use `onPublish` middleware function to catch all messages which are published to the channels (only if this channel exist on this particular server, worker)
@@ -67,3 +91,20 @@ wss.setMiddleware('onMessageFromWorker', (data) => {
 // you can call this method from everywhere in your code
 wss.publishToWorkers('Any message you want to send')
 ```  
+
+## Pre-process message on receive
+This function allows you to pre-process messages when they loaded to the server but not passed to the socket itself
+
+**Note Important** you must execute `next()` and pass message which is **parsed** to process farther or `null` if you don't want that massage to propagate. 
+
+```js
+wss.setMiddleware('onMessageReceive', (socket, message, next) => {
+ // socket: client which sent message
+ // message: in pure format (if useBinary set to true it will be binary)
+ // next: callback function to return ready message
+
+   next(null) // will not pass message
+   next(JSON.parse(message)) // will pass message down to socket
+})
+```
+
