@@ -51,6 +51,8 @@ wss.setMiddleware('onSubscribe', (socket, channel, next) => {
 
 ## On Unsubscribe 
 Event is fired when socket is unsubscribed from the some channel
+
+**Note** this event is only called when clients send unsubscribe event (it will not be called on unexpected close).
 ```js
 wss.setMiddleware('onUnsubscribe', (socket, channel) => {
  // socket: client which has unsubscribed from the channel
