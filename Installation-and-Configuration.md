@@ -33,6 +33,7 @@ const ClusterWS = require('clusterws')
 
 // Configure ClusterWS
 const clusterws = new ClusterWS({
+    port: 3000, // specify port of the application
     worker: Worker // Worker function must be provided
     // All other configurations can be found at bottom of the page
 })
@@ -64,6 +65,7 @@ const ClusterWS = require('clusterws')
 const express = require('express')
 
 const clusterws = new ClusterWS({
+    port: 3000,
     worker: Worker
 })
 
@@ -100,6 +102,7 @@ const express = require('express')
 const fs = require('fs')
 
 const clusterws = new ClusterWS({
+    port: 3000,
     worker: Worker
     // Enable ssl
     tlsOptions: {
